@@ -1,0 +1,258 @@
+/*
+ * Fluent layer for the default (compact) theme.
+ * Roomier controls, one calm palette, soft motion. Only tokens and
+ * presentation change here; component markup is untouched.
+ */
+
+/* ---------- Size and type tokens ---------- */
+html[data-layout="texlyre-compact"] {
+	--fluent-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+	--fluent-fast: 140ms;
+	--fluent-normal: 220ms;
+
+	--compact-header-height: 46px;
+	--compact-control-height: 32px;
+	--compact-action-size: 30px;
+	--compact-action-icon-size: 17px;
+	--compact-action-small-size: 26px;
+	--compact-action-small-icon-size: 15px;
+	--compact-tab-height: 38px;
+	--compact-panel-header-height: 38px;
+	--compact-radius: 9px;
+	--compact-radius-lg: 14px;
+	--compact-gap: 8px;
+	--compact-padding: 10px;
+	--compact-font-size: 14px;
+	--compact-font-small: 13px;
+	--compact-font-title: 15px;
+	--compact-font-heading: 18px;
+
+	--font-size-micro: 13px;
+	--pico-form-element-spacing-vertical: 6px;
+	--pico-form-element-spacing-horizontal: 12px;
+
+	--ui-field-control-font-size: 14px;
+	--ui-field-control-padding: 0 12px;
+	--ui-field-gap: 6px;
+	--ui-field-label-font-size: 13px;
+	--ui-field-label-line-height: 1.5;
+	--ui-action-control-font-size: 13px;
+	--ui-action-control-padding: 0 12px;
+	--ui-button-font-size: 13px;
+	--ui-button-padding: 0 14px;
+	--ui-text-button-font-size: 13px;
+	--ui-menu-label-font-size: 13px;
+	--ui-menu-value-font-size: 13px;
+	--ui-menu-control-title-letter-spacing: 0;
+	--ui-empty-state-font-size: 14px;
+	--ui-tooltip-font-size: 12px;
+	--ui-modal-actions-gap: 10px;
+	--ui-modal-actions-margin-top: 20px;
+	--ui-panel-header-padding: 0 12px;
+	--ui-panel-header-gap: 8px;
+	--ui-resize-handle-hit-size: 12px;
+	--ui-scrollbar-size: 8px;
+
+	--transition-fast: var(--fluent-fast);
+	--transition-normal: var(--fluent-normal);
+	--texlyre-transition-fast: var(--fluent-fast) var(--fluent-ease);
+	--texlyre-transition-normal: var(--fluent-normal) var(--fluent-ease);
+
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* ---------- Calm palette for the default dark and light variants ---------- */
+html[data-layout="texlyre-compact"][data-theme="dark"][data-theme-plugin="texlyre"] {
+	--editor-background: #0f141a;
+	--sidebar-background: #131920;
+	--accent-background: #18202a;
+	--accent-border: rgb(148 163 184 / 0.13);
+	--sidebar-border: rgb(148 163 184 / 0.11);
+	--text-color: #d6dde6;
+	--editor-text: #d6dde6;
+
+	--pico-background-color: #0f141a;
+	--pico-card-background-color: #151c24;
+	--pico-card-sectioning-background-color: #18202a;
+	--pico-form-element-background-color: #19212b;
+	--pico-form-element-border-color: rgb(148 163 184 / 0.16);
+	--pico-form-element-active-background-color: #1c2530;
+	--pico-muted-color: #8d99a8;
+	--pico-muted-border-color: rgb(148 163 184 / 0.12);
+	--ui-modal-overlay-background: rgb(5 8 12 / 0.55);
+	--fluent-shadow-pop: 0 18px 48px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.25);
+	--fluent-hover: rgb(148 163 184 / 0.09);
+}
+
+html[data-layout="texlyre-compact"][data-theme="light"][data-theme-plugin="texlyre"] {
+	--editor-background: #ffffff;
+	--sidebar-background: #f6f8fa;
+	--accent-background: #eef2f6;
+	--accent-border: rgb(15 23 42 / 0.09);
+	--sidebar-border: rgb(15 23 42 / 0.08);
+	--text-color: #16202a;
+	--editor-text: #16202a;
+
+	--pico-background-color: #fbfcfd;
+	--pico-card-background-color: #ffffff;
+	--pico-card-sectioning-background-color: #f6f8fa;
+	--pico-form-element-background-color: #ffffff;
+	--pico-form-element-border-color: rgb(15 23 42 / 0.14);
+	--pico-form-element-active-background-color: #ffffff;
+	--pico-muted-color: #5f6b78;
+	--pico-muted-border-color: rgb(15 23 42 / 0.08);
+	--ui-modal-overlay-background: rgb(15 23 42 / 0.28);
+	--fluent-shadow-pop: 0 18px 48px rgb(15 23 42 / 0.16), 0 2px 8px rgb(15 23 42 / 0.08);
+	--fluent-hover: rgb(15 23 42 / 0.05);
+}
+
+/* ---------- Smooth interaction ---------- */
+html[data-layout="texlyre-compact"]
+	:where(
+		button,
+		.button,
+		[role="button"],
+		[role="tab"],
+		a,
+		input,
+		select,
+		textarea,
+		.ui-icon-button,
+		.ui-menu-item
+	) {
+	transition:
+		background-color var(--fluent-fast) var(--fluent-ease),
+		color var(--fluent-fast) var(--fluent-ease),
+		border-color var(--fluent-fast) var(--fluent-ease),
+		box-shadow var(--fluent-normal) var(--fluent-ease),
+		opacity var(--fluent-fast) var(--fluent-ease),
+		transform var(--fluent-fast) var(--fluent-ease);
+}
+
+html[data-layout="texlyre-compact"]
+	:where(button, .button, .ui-icon-button, [role="tab"]):active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+html[data-layout="texlyre-compact"] :where(.ui-icon-button, .ui-menu-item):hover:not(:disabled) {
+	background-color: var(--fluent-hover, var(--pico-primary-focus));
+}
+
+/* Clear, soft focus ring for keyboard users only */
+html[data-layout="texlyre-compact"] :where(button, .button, a, [role="tab"], .ui-icon-button):focus-visible {
+	outline: 2px solid var(--pico-primary);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+html[data-layout="texlyre-compact"] :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+	border-radius: var(--compact-radius);
+}
+
+html[data-layout="texlyre-compact"] :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):focus {
+	border-color: var(--pico-primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--pico-primary) 22%, transparent);
+}
+
+/* ---------- Dialogs glide in over a softly blurred page ---------- */
+html[data-layout="texlyre-compact"] .modal-overlay {
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
+}
+
+html[data-layout="texlyre-compact"] .ui-panel[data-role="modal"] {
+	border-radius: var(--compact-radius-lg);
+	box-shadow: var(--fluent-shadow-pop);
+	overflow: hidden;
+	animation: fluent-rise var(--fluent-normal) var(--fluent-ease) both;
+}
+
+html[data-layout="texlyre-compact"] .ui-panel-header[data-role="modal"] {
+	min-height: 52px;
+	padding-inline: 18px 12px;
+}
+
+html[data-layout="texlyre-compact"] .ui-panel-content[data-role="modal"] {
+	padding: 18px;
+}
+
+/* Even rhythm between form fields: the stack gap alone sets spacing */
+html[data-layout="texlyre-compact"] .ui-stack > .ui-field[data-spacing="section"] {
+	margin-bottom: 0;
+}
+
+/* Menus and popovers fade in */
+html[data-layout="texlyre-compact"] :where(.ui-menu-content, .popover) {
+	border-radius: var(--compact-radius);
+	box-shadow: var(--fluent-shadow-pop);
+	animation: fluent-pop var(--fluent-fast) var(--fluent-ease) both;
+}
+
+html[data-layout="texlyre-compact"] .ui-menu-item {
+	border-radius: 6px;
+}
+
+/* Toasts slide up */
+html[data-layout="texlyre-compact"] .toast {
+	border-radius: var(--compact-radius);
+	box-shadow: var(--fluent-shadow-pop);
+	animation: fluent-rise var(--fluent-normal) var(--fluent-ease) both;
+}
+
+/* ---------- Quieter headings: sentence case, no tracking ---------- */
+html[data-layout="texlyre-compact"] .ui-menu-title,
+html[data-layout="texlyre-compact"] .outline-header-title,
+html[data-layout="texlyre-compact"] .ui-section-header.ui-explorer-heading > :is(.ui-panel-title, .ui-section-title),
+html[data-layout="texlyre-compact"] .ui-panel-header[data-role="explorer"] > :is(.ui-panel-title, .ui-section-title) {
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 600;
+}
+
+/* ---------- Thin, rounded scrollbars ---------- */
+html[data-layout="texlyre-compact"] * {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--text-color) 22%, transparent) transparent;
+}
+
+html[data-layout="texlyre-compact"] ::-webkit-scrollbar-thumb {
+	border-radius: 999px;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fluent-rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes fluent-pop {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+	html[data-layout="texlyre-compact"] *,
+	html[data-layout="texlyre-compact"] *::before,
+	html[data-layout="texlyre-compact"] *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	html[data-layout="texlyre-compact"] :where(button, .button, .ui-icon-button, [role="tab"]):active {
+		transform: none;
+	}
+}
