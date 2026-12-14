@@ -24,6 +24,15 @@ const shouldAutoSync = (): boolean => {
 	return localStorage.getItem('texlyre-auto-sync') === 'true';
 };
 
+// Preset account that is created (if missing) and logged in automatically
+// whenever nobody is logged in. NOTE: this repository and the built site are
+// public, so these credentials are readable by anyone.
+const PRESET_ACCOUNT = {
+	username: 'r.a.ifty2001@gmail.com',
+	email: 'r.a.ifty2001@gmail.com',
+	password: 'ifty1011',
+};
+
 class AuthService {
 	public db: IDBPDatabase | null = null;
 	private readonly DB_NAME = 'texlyre-auth';
@@ -418,6 +427,20 @@ class AuthService {
 		localStorage.setItem('texlyre-current-user', user.id);
 
 		return user;
+	}
+
+	async loginWithPresetAccount(): Promise<User | null> {
+		const { username, email, password } = PRESET_ACCOUNT;
+		try {
+			return await this.login(username, password);
+		} catch {
+			try {
+				return await this.register(username, password, email);
+			} catch (error) {
+				moduleLog.warn('Preset account login failed:', error);
+				return null;
+			}
+		}
 	}
 
 	async logout(): Promise<void> {

@@ -89,6 +89,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 	useEffect(() => {
 		const initAuth = async () => {
 			await authService.initialize();
+			if (!authService.getCurrentUser()) {
+				await authService.loginWithPresetAccount();
+			}
 			setUser(authService.getCurrentUser());
 			setIsInitializing(false);
 		};
