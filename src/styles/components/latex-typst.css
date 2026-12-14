@@ -185,3 +185,14 @@ embed {
 	color: transparent;
 	background: transparent;
 }
+
+/* Estimated compile progress shown beside the stop icon */
+.compile-button .compile-progress {
+	margin-inline-start: 6px;
+	min-width: 3.5ch;
+	font-size: 12px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	line-height: 1;
+}

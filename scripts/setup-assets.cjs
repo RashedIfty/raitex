@@ -10,6 +10,7 @@ const {
 	copyWasmLatexToolsAssets,
 } = require('./copy-wasm-latex-tools-assets.cjs');
 const { downloadCoreAssets } = require('./download-core-assets.cjs');
+const { patchBusyTeX } = require('./patch-busytex.cjs');
 
 const userdataFiles = [
 	'userdata.json',
@@ -42,6 +43,7 @@ async function setupAssets() {
 		await copyOnigurumaWasm();
 		await copyWasmLatexToolsAssets();
 		await downloadCoreAssets();
+		await patchBusyTeX();
 		await copyUserdataFiles();
 
 		console.log('\n✅ Asset setup complete');

@@ -36,12 +36,61 @@ export const BUSYTEX_BUNDLE_LABELS: Record<string, string> = {
 
 const REMOTE_FILES_DIR = `${BUSYTEX_CACHE_DIR}/remote`;
 
+// Files a TeX run writes that the next run reads back (references, citations,
+// contents lists). Keeping them lets a quick compile do a single pass.
+const REUSABLE_WORK_FILE = /\.(aux|bbl|toc|lof|lot|out|nav|snm|ind|brf|bcf)$/i;
+const CITATION = /\\[a-zA-Z]*cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}/g;
+
+const textOf = (content: FileNode['content']): string =>
+	typeof content === 'string'
+		? content
+		: content
+			? new TextDecoder().decode(content)
+			: '';
+
+/** Changes whenever citations or bibliography files change. */
+const citationSignature = (nodes: FileNode[]): string => {
+	const keys = new Set<string>();
+	let bibHash = 2166136261;
+	for (const node of nodes) {
+		if (node.type !== 'file' || node.content === undefined) continue;
+		if (/\.(tex|ltx)$/i.test(node.path)) {
+			for (const match of textOf(node.content).matchAll(CITATION)) {
+				for (const key of match[1].split(',')) keys.add(key.trim());
+			}
+		} else if (/\.bib$/i.test(node.path)) {
+			const text = `${node.path}\n${textOf(node.content)}`;
+			for (let i = 0; i < text.length; i++) {
+				bibHash = Math.imul(bibHash ^ text.charCodeAt(i), 16777619);
+			}
+		}
+	}
+	return `${[...keys].sort().join(',')}|${bibHash >>> 0}`;
+};
+
+interface QuickCompileState {
+	key: string;
+	citations: string;
+	files: FileNode[];
+}
+
 class BusyTeXService {
 	private storeCache = true;
 	private storeWorkingDirectory = false;
 	private flattenMainDirectory = true;
 	private texliveEndpoint = '';
 	private selectedBundles: string[] = ['recommended'];
+	private quickNext = false;
+	private quickState: QuickCompileState | null = null;
+
+	/**
+	 * Makes the next compile a single TeX pass that reuses the reference
+	 * files of the previous compile (used for auto-compile while typing).
+	 * Falls back to a full compile when that is not safe.
+	 */
+	requestQuickCompile(): void {
+		this.quickNext = true;
+	}
 
 	setFlattenMainDirectory(flatten: boolean): void {
 		this.flattenMainDirectory = flatten;
@@ -144,13 +193,43 @@ class BusyTeXService {
 				return { ...node, path, content: cleaned };
 			});
 
-		const result = await busyTeXEngine.compile(mainFileName, cleanedNodes, {
-			bibtex: true,
-			makeindex: true,
-			rerun: true,
-			remoteEndpoint: this.texliveEndpoint || undefined,
-			cachedMisses,
-		});
+		const quickRequested = this.quickNext;
+		this.quickNext = false;
+		const stateKey = `${busyTeXEngine.getCurrentEngineType()}|${mainFileName}`;
+		const citations = citationSignature(cleanedNodes);
+		const previous = this.quickState;
+		const quick =
+			quickRequested &&
+			previous !== null &&
+			previous.key === stateKey &&
+			previous.citations === citations;
+
+		let result = await busyTeXEngine.compile(
+			mainFileName,
+			quick ? [...cleanedNodes, ...previous.files] : cleanedNodes,
+			{
+				bibtex: !quick,
+				makeindex: !quick,
+				rerun: !quick,
+				remoteEndpoint: this.texliveEndpoint || undefined,
+				cachedMisses,
+			},
+		);
+
+		if (quick && (result.status !== 0 || !result.pdf)) {
+			moduleLog.info('Quick compile failed; running a full compile');
+			result = await busyTeXEngine.compile(mainFileName, cleanedNodes, {
+				bibtex: true,
+				makeindex: true,
+				rerun: true,
+				remoteEndpoint: this.texliveEndpoint || undefined,
+				cachedMisses,
+			});
+		}
+
+		if (result.status === 0 && result.pdf) {
+			await this.rememberReusableWorkFiles(stateKey, citations);
+		}
 
 		await this.persistMisses();
 		await this.persistRemoteFiles();
@@ -178,6 +257,32 @@ class BusyTeXService {
 		}
 
 		return result;
+	}
+
+	private async rememberReusableWorkFiles(
+		key: string,
+		citations: string,
+	): Promise<void> {
+		try {
+			const workFiles = await busyTeXEngine.readWorkFiles();
+			const files: FileNode[] = Object.entries(workFiles)
+				.filter(([path]) => REUSABLE_WORK_FILE.test(path))
+				.map(([path, content]) => ({
+					id: `work:${path}`,
+					name: path.split('/').pop() ?? path,
+					path: path.replace(/^\/+/, ''),
+					type: 'file' as const,
+					content,
+					lastModified: Date.now(),
+				}));
+			this.quickState = files.length ? { key, citations, files } : null;
+		} catch (error) {
+			moduleLog.warn(
+				'Could not keep reference files for quick compile:',
+				error,
+			);
+			this.quickState = null;
+		}
 	}
 
 	stopCompilation(): void {

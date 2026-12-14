@@ -7,6 +7,10 @@ import { createNamedLogger } from '@/logging';
 import PopoutViewerToggleButton from './PopoutViewerToggleButton';
 import PositionedDropdown from '../common/PositionedDropdown';
 import { usePersistentState } from '../../hooks/usePersistentState';
+import {
+	type CompileMode,
+	useCompileProgress,
+} from '../../hooks/useCompileProgress';
 import { useCollab } from '../../hooks/useCollab';
 import { useFileTree } from '../../hooks/useFileTree';
 import { useLaTeX } from '../../hooks/useLaTeX';
@@ -32,7 +36,10 @@ import {
 import { filePathCacheService } from '../../services/FilePathCacheService';
 import { fileStoreService } from '../../services/FileStoreService';
 import { latexService } from '../../services/LaTeXService';
-import { BUSYTEX_BUNDLE_LABELS } from '../../extensions/busytex/BusyTeXService';
+import {
+	BUSYTEX_BUNDLE_LABELS,
+	busyTexService,
+} from '../../extensions/busytex/BusyTeXService';
 import {
 	ChevronDownIcon,
 	ClearCompileIcon,
@@ -212,6 +219,12 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 
 	const isBusyTeX = effectiveEngine.startsWith('busytex-');
 	const explicitEngine = projectEngine || propEngine;
+	const compileModeRef = useRef<CompileMode>('full');
+	const compilePercent = useCompileProgress(
+		isCompiling,
+		`${projectId ?? 'local'}:${effectiveMainFile ?? ''}`,
+		compileModeRef,
+	);
 
 	const compileStateRef = useRef({
 		mainFile: effectiveMainFile,
@@ -398,6 +411,10 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 				await latexService.setEngine(engine);
 			}
 
+			// While typing: one TeX pass reusing the last references; the
+			// Compile button still runs the full build.
+			busyTexService.requestQuickCompile();
+			compileModeRef.current = 'quick';
 			await compileDocument(state.mainFile, state.format);
 		};
 
@@ -572,6 +589,7 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 			await latexService.setEngine(engine);
 		}
 
+		compileModeRef.current = 'full';
 		if (clean) {
 			await compileWithClearCache(mainFile, effectiveFormat);
 		} else {
@@ -835,14 +853,26 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 					disabled={isDisabled}
 					title={
 						isCompiling
-							? `${t('Stop Compilation')} ${useSharedSettings ? t('(F8)') : ''}`
+							? `${t('Stop Compilation')} ${useSharedSettings ? t('(F8)') : ''} · ${t('{percent}% compiled', { percent: compilePercent ?? 0 })}`
 							: isChangingEngine
 								? t('Switching Engine...')
 								: `${t('Compile {typesetter}', { typesetter: t('LaTeX') })} ${useSharedSettings ? t('(F9)') : ''}`
 					}
 				>
 					{isCompiling ? (
-						<StopIcon />
+						<>
+							<StopIcon />
+							<span
+								className='compile-progress'
+								role='progressbar'
+								aria-valuemin={0}
+								aria-valuemax={100}
+								aria-valuenow={compilePercent ?? 0}
+								aria-label={t('Compilation progress')}
+							>
+								{compilePercent ?? 0}%
+							</span>
+						</>
 					) : isInitializing ? (
 						<div
 							className={`loading-spinner${downloadProgress != null ? ' has-progress' : ''}`}
