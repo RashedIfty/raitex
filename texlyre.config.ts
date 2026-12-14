@@ -4,9 +4,9 @@ import type { TexlyreConfig } from '@/types/texlyre';
 const config: TexlyreConfig = {
     title: 'TeXlyre',
     tagline: 'A local-first LaTeX & Typst collaborative web editor',
-    url: 'https://texlyre.org',
+    url: 'https://rashedifty.github.io',
     baseUrl: '/texlyre/',
-    organizationName: 'texlyre',
+    organizationName: 'RashedIfty',
     projectName: 'texlyre',
     favicon: '/favicon.ico',
 
