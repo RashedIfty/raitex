@@ -20,9 +20,9 @@ interface AuthContainerProps {
 
 const AuthApp: React.FC<AuthContainerProps> = ({ onAuthSuccess }) => {
 	const { currentThemePlugin, currentVariant } = useTheme();
-	const [activeView, setActiveView] = useState<'login' | 'register' | 'import'>(
-		'login',
-	);
+	const [activeView, setActiveView] = useState<
+		'guest' | 'login' | 'register' | 'import'
+	>('guest');
 	const [showPrivacy, setShowPrivacy] = useState(false);
 
 	const switchToLogin = () => {
@@ -59,8 +59,9 @@ const AuthApp: React.FC<AuthContainerProps> = ({ onAuthSuccess }) => {
 					</div>
 				</div>
 
-				{activeView === 'login' ? (
+				{activeView === 'guest' || activeView === 'login' ? (
 					<Login
+						startAsGuest={activeView === 'guest'}
 						onLoginSuccess={onAuthSuccess}
 						onSwitchToRegister={switchToRegister}
 						onSwitchToImport={switchToImport}

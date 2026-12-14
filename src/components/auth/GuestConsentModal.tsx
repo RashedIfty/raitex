@@ -8,6 +8,8 @@ import Modal from '../common/Modal';
 
 interface GuestConsentModalProps {
 	isOpen: boolean;
+	isStarting: boolean;
+	error: string | null;
 	onClose: () => void;
 	onStartGuestSession: () => void;
 	onSwitchToRegister: () => void;
@@ -17,6 +19,8 @@ interface GuestConsentModalProps {
 
 const GuestConsentModal: React.FC<GuestConsentModalProps> = ({
 	isOpen,
+	isStarting,
+	error,
 	onClose,
 	onStartGuestSession,
 	onSwitchToRegister,
@@ -28,7 +32,7 @@ const GuestConsentModal: React.FC<GuestConsentModalProps> = ({
 		useState(false);
 
 	const handleStartSession = () => {
-		if (ageConfirmed && understandsSessionAndPrivacy) {
+		if (!isStarting && ageConfirmed && understandsSessionAndPrivacy) {
 			onStartGuestSession();
 		}
 	};
@@ -171,7 +175,7 @@ const GuestConsentModal: React.FC<GuestConsentModalProps> = ({
 						className='button secondary'
 						onClick={handleClose}
 					>
-						{t('Cancel')}
+						{t('Log in')}
 					</button>
 					<button type='button' className='button' onClick={onSwitchToRegister}>
 						{t('Create Full Account')}
@@ -180,11 +184,18 @@ const GuestConsentModal: React.FC<GuestConsentModalProps> = ({
 						type='button'
 						className='button primary'
 						onClick={handleStartSession}
-						disabled={!ageConfirmed || !understandsSessionAndPrivacy}
+						disabled={
+							isStarting || !ageConfirmed || !understandsSessionAndPrivacy
+						}
 					>
 						{t('Start Guest Session')}
 					</button>
 				</div>
+				{error && (
+					<div role='alert' className='ui-message' data-tone='error'>
+						{error}
+					</div>
+				)}
 			</div>
 		</Modal>
 	);

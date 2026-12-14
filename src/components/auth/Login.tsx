@@ -18,12 +18,14 @@ import { PasskeyIcon } from '../common/Icons';
 const moduleLog = createNamedLogger('Login');
 
 interface LoginProps {
+	startAsGuest: boolean;
 	onLoginSuccess: () => void;
 	onSwitchToRegister: () => void;
 	onSwitchToImport: () => void;
 }
 
 const Login: React.FC<LoginProps> = ({
+	startAsGuest,
 	onLoginSuccess,
 	onSwitchToRegister,
 	onSwitchToImport,
@@ -41,7 +43,7 @@ const Login: React.FC<LoginProps> = ({
 	const [password, setPassword] = useState('');
 	const [error, setError] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
-	const [showGuestModal, setShowGuestModal] = useState(false);
+	const [showGuestModal, setShowGuestModal] = useState(startAsGuest);
 	const [showPrivacy, setShowPrivacy] = useState(false);
 	const [confirmCreate, setConfirmCreate] = useState(false);
 
@@ -164,7 +166,7 @@ const Login: React.FC<LoginProps> = ({
 
 	return (
 		<>
-			<div className='auth-form-container'>
+			<div className='auth-form-container' hidden={showGuestModal && getTempPrf() === null}>
 				<h2>{t('Log in')}</h2>
 
 				{error && (
@@ -315,7 +317,9 @@ const Login: React.FC<LoginProps> = ({
 			</div>
 
 			<GuestConsentModal
-				isOpen={showGuestModal}
+				isOpen={showGuestModal && getTempPrf() === null}
+				isStarting={isLoading}
+				error={error}
 				onClose={() => setShowGuestModal(false)}
 				onStartGuestSession={handleGuestSession}
 				onSwitchToRegister={() => {
