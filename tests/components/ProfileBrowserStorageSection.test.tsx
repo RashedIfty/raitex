@@ -189,7 +189,7 @@ describe('ProfileBrowserStorageSection Component', () => {
 
         expect(
             screen.getByText(
-                'Install TeXlyre as an app to enable this option. Your projects are still saved locally in this browser.',
+                'Install RaiTEX as an app to enable this option. Your projects are still saved locally in this browser.',
             ),
         ).toBeInTheDocument();
     });
@@ -243,7 +243,7 @@ describe('ProfileBrowserStorageSection Component', () => {
         expect(screen.getByText('Storage protection')).toBeInTheDocument();
         expect(
             screen.getByText(
-                'TeXlyre cannot disable persistent storage after your browser grants it.',
+                'RaiTEX cannot disable persistent storage after your browser grants it.',
             ),
         ).toBeInTheDocument();
         expect(screen.getByText(/Detected browser:/)).toHaveTextContent(
@@ -251,7 +251,7 @@ describe('ProfileBrowserStorageSection Component', () => {
         );
         expect(
             screen.getByText(
-                'Use your browser settings to clear TeXlyre site data. This deletes local projects and other local TeXlyre data, so export anything you need first.',
+                'Use your browser settings to clear RaiTEX site data. This deletes local projects and other local RaiTEX data, so export anything you need first.',
             ),
         ).toBeInTheDocument();
         expect(

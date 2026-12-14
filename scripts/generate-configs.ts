@@ -17,7 +17,7 @@ interface NormalizedPwaColor {
 }
 
 async function loadConfig() {
-	const configPath = path.join(rootDir, 'texlyre.config.ts');
+	const configPath = path.join(rootDir, 'raitex.config.ts');
 	const { default: config } = await import(pathToFileURL(configPath).href);
 	return config;
 }
@@ -374,7 +374,7 @@ function generateUserdataFiles(config: any) {
 }
 
 async function main() {
-	console.log('Loading texlyre.config.ts...');
+	console.log('Loading raitex.config.ts...');
 	const config = await loadConfig();
 
 	console.log('Generating plugins.config.js...');

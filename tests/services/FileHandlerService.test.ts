@@ -297,7 +297,7 @@ describe('FileHandlerService', () => {
 			expect(adapter.writeFile.mock.calls[0][1]).not.toContain('### comment');
 		});
 
-		it('should never mirror TeXlyre internal files into the folder', async () => {
+		it('should never mirror RaiTEX internal files into the folder', async () => {
 			const adapter = createAdapter();
 			module.fileHandlerService.attachWorkspace(adapter as never);
 			const file = { ...workspaceFile(), path: '/.texlyre/state.json' };
@@ -382,7 +382,7 @@ describe('FileHandlerService', () => {
 			expect(adapter.writeFile).not.toHaveBeenCalled();
 		});
 
-		it('should not create TeXlyre internal folders on disk', async () => {
+		it('should not create RaiTEX internal folders on disk', async () => {
 			const adapter = createAdapter();
 			module.fileHandlerService.attachWorkspace(adapter as never);
 

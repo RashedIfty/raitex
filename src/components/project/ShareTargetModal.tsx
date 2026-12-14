@@ -22,7 +22,7 @@ interface ShareTargetModalProps {
 	onOpenProject: (docUrl: string, projectId: string) => void;
 }
 
-async function checkIsTexlyreZip(file: PendingShareFile): Promise<boolean> {
+async function checkIsRaitexZip(file: PendingShareFile): Promise<boolean> {
 	try {
 		const zipFile = new File([file.buffer], file.name, { type: file.type });
 		const scanned = await projectImportService.scanZipFile(zipFile);
@@ -50,7 +50,7 @@ const ShareTargetModal: React.FC<ShareTargetModalProps> = ({
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [search, setSearch] = useState('');
-	const [isTexlyreStructuredZip, setIsTexlyreStructuredZip] = useState(false);
+	const [isRaitexStructuredZip, setIsRaitexStructuredZip] = useState(false);
 
 	const isZip =
 		files.length === 1 && files[0].name.toLowerCase().endsWith('.zip');
@@ -64,9 +64,9 @@ const ShareTargetModal: React.FC<ShareTargetModalProps> = ({
 			setNewProjectName(firstName.replace(/\.[^/.]+$/, ''));
 
 			if (isZip && files.length === 1) {
-				checkIsTexlyreZip(files[0]).then(setIsTexlyreStructuredZip);
+				checkIsRaitexZip(files[0]).then(setIsRaitexStructuredZip);
 			} else {
-				setIsTexlyreStructuredZip(false);
+				setIsRaitexStructuredZip(false);
 			}
 		}
 	}, [isOpen, isZip, files]);
@@ -143,11 +143,11 @@ const ShareTargetModal: React.FC<ShareTargetModalProps> = ({
 	};
 
 	const handleCreateNew = async (): Promise<void> => {
-		if (!isTexlyreStructuredZip && !newProjectName.trim()) return;
+		if (!isRaitexStructuredZip && !newProjectName.trim()) return;
 		setIsSubmitting(true);
 		setError(null);
 		try {
-			if (isZip && files.length === 1 && isTexlyreStructuredZip) {
+			if (isZip && files.length === 1 && isRaitexStructuredZip) {
 				const zipFile = new File([files[0].buffer], files[0].name, {
 					type: files[0].type,
 				});
@@ -327,7 +327,7 @@ const ShareTargetModal: React.FC<ShareTargetModalProps> = ({
 					</div>
 				))}
 			</div>
-			{isTexlyreStructuredZip ? (
+			{isRaitexStructuredZip ? (
 				<div
 					className='ui-message'
 					data-tone='info'
@@ -395,7 +395,7 @@ const ShareTargetModal: React.FC<ShareTargetModalProps> = ({
 					className='button primary'
 					onClick={handleCreateNew}
 					disabled={
-						(!isTexlyreStructuredZip && !newProjectName.trim()) || isSubmitting
+						(!isRaitexStructuredZip && !newProjectName.trim()) || isSubmitting
 					}
 				>
 					{isSubmitting ? t('Creating...') : t('Create Project')}

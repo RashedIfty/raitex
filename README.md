@@ -1,6 +1,6 @@
 # RaiTEX
 
-RaiTEX is a personal LaTeX and Typst editor that runs in the browser. Live site: https://texlyre.vercel.app/texlyre/
+RaiTEX is a personal LaTeX and Typst editor that runs in the browser. Live site: https://rashedifty.github.io/raitex/
 
 RaiTEX is a modified version of [TeXlyre](https://github.com/TeXlyre/texlyre) and, like TeXlyre, is licensed under the [GNU AGPL-3.0](LICENSE). The upstream project documentation follows.
 
@@ -190,7 +190,7 @@ Plugins can extend TeXlyre with custom file viewers, LaTeX/Typst log processors,
 
 Once a plugin is developed, it can be registered in the `plugins.config.ts` by simply adding its path (excluding the '/extras' prefix). All plugins must be placed in the 'extras' directory to be recognized by the system. 
 
-Configuration may be overriden by the `texlyre.config.ts` depending on your installation. **ALWAYS** set the plugin path as well in `texlyre.config.ts` for guaranteed persistence of the config (see the [configuration documentation](https://texlyre.org/docs/configuration#configuration-files))
+Configuration may be overriden by the `raitex.config.ts` depending on your installation. **ALWAYS** set the plugin path as well in `raitex.config.ts` for guaranteed persistence of the config (see the [configuration documentation](https://texlyre.org/docs/configuration#configuration-files))
 
 ## Browser Compatibility
 

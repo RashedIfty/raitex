@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.join(__dirname, '..');
 
 async function loadConfig() {
-	const configPath = path.join(rootDir, 'texlyre.config.ts');
+	const configPath = path.join(rootDir, 'raitex.config.ts');
 	const { default: config } = await import(pathToFileURL(configPath).href);
 	return config;
 }
@@ -48,12 +48,12 @@ function copyAndFixPlugins(srcDir, destDir) {
 }
 
 async function generatePluginsIndex() {
-	const texlyreConfig = await loadConfig();
+	const raitexConfig = await loadConfig();
 
 	const imports = [];
 	const exports = [];
 	const pluginsByType = {};
-	const allPluginTypes = Object.keys(texlyreConfig.plugins);
+	const allPluginTypes = Object.keys(raitexConfig.plugins);
 
 	const srcPluginsDir = path.join(rootDir, 'src', 'plugins');
 	const rootExtrasDir = path.join(rootDir, 'extras');
@@ -64,7 +64,7 @@ async function generatePluginsIndex() {
 	copyAndFixPlugins(rootExtrasDir, srcPluginsDir);
 
 	for (const [pluginType, pluginsList] of Object.entries(
-		texlyreConfig.plugins,
+		raitexConfig.plugins,
 	)) {
 		for (const pluginName of pluginsList) {
 			const pluginPath = `${pluginType}/${pluginName}`;

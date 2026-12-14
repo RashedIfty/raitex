@@ -270,7 +270,7 @@ describe('editor context', () => {
 			expect(mockService.prompt).toHaveBeenCalledWith('claude', 'session-1', [
 				{
 					type: 'text',
-					text: '<editor_context>\nThe user has /chapters/intro.tex open in the TeXlyre editor, with the cursor on line 12.\n</editor_context>',
+					text: '<editor_context>\nThe user has /chapters/intro.tex open in the RaiTEX editor, with the cursor on line 12.\n</editor_context>',
 				},
 				{ type: 'text', text: 'Fix this' },
 			]),

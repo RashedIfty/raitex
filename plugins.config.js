@@ -22,9 +22,9 @@ export default {
 		'backup/gitlab',
 		'backup/forgejo',
 		'backup/gitea',
-		'themes/texlyre_slim',
-		'themes/texlyre_wide',
-		'themes/texlyre_compact',
-		'themes/texlyre_mobile',
+		'themes/raitex_slim',
+		'themes/raitex_wide',
+		'themes/raitex_compact',
+		'themes/raitex_mobile',
 	],
 };

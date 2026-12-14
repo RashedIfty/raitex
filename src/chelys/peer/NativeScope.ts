@@ -41,7 +41,7 @@ export const scopedPeerOptions = (
 	},
 });
 
-export const hasRemoteTexlyrePeer = (awareness: Awareness): boolean => {
+export const hasRemoteRaitexPeer = (awareness: Awareness): boolean => {
 	for (const [clientId, state] of awareness.getStates()) {
 		if (clientId === awareness.clientID) continue;
 		const peer = (state as { accountPeer?: Partial<PeerState> }).accountPeer;

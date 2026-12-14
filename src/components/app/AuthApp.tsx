@@ -3,7 +3,7 @@ import type React from 'react';
 import { useState } from 'react';
 
 import { t } from '@/i18n';
-import texlyreLogo from '../../assets/images/TeXlyre_notext.png';
+import raitexLogo from '../../assets/images/raitex-logo.png';
 import { useTheme } from '../../hooks/useTheme';
 import { pushHash } from '../../utils/urlUtils';
 import ImportAccount from '../auth/ImportAccount';
@@ -47,7 +47,7 @@ const AuthApp: React.FC<AuthContainerProps> = ({ onAuthSuccess }) => {
 				<div className='auth-header'>
 					<div className='auth-logo-wrapper'>
 						<img
-							src={texlyreLogo}
+							src={raitexLogo}
 							className='auth-logo'
 							alt={t('RaiTEX logo')}
 						/>

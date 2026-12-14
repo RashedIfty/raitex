@@ -139,13 +139,13 @@ describe('YjsProjectFileSystem', () => {
 		expect(mockGetAllFiles).toHaveBeenCalledWith(false, false, false);
 	});
 
-	it("refuses to change TeXlyre's internal files", async () => {
+	it("refuses to change RaiTEX's internal files", async () => {
 		const fs = new module.YjsProjectFileSystem();
 		await expect(fs.writeTextFile('/.texlyre_cache/__tex/x.sty', 'x')).rejects.toThrow(
-			'managed by TeXlyre',
+			'managed by RaiTEX',
 		);
 		await expect(fs.editTextFile('/.texlyre_src/main.tex', 'a', 'b')).rejects.toThrow(
-			'managed by TeXlyre',
+			'managed by RaiTEX',
 		);
 		expect(mockGetFileByPath).not.toHaveBeenCalled();
 	});

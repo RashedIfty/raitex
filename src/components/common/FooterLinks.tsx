@@ -3,7 +3,7 @@ import type React from 'react';
 import { useRef, useState } from 'react';
 
 import { t } from '@/i18n';
-import texlyreLogo from '../../assets/images/TeXlyre_notext.png';
+import raitexLogo from '../../assets/images/raitex-logo.png';
 import { useSettings } from '../../hooks/useSettings';
 import Popover from './Popover';
 
@@ -42,7 +42,7 @@ const FooterLinks: React.FC<FooterLinksProps> = ({
 			</a>{' '}
 			•{' '}
 			<a
-				href='https://github.com/RashedIfty/texlyre'
+				href='https://github.com/RashedIfty/raitex'
 				target='_blank'
 				rel='noreferrer'
 			>
@@ -67,7 +67,7 @@ const FooterLinks: React.FC<FooterLinksProps> = ({
 				{t('Privacy')}
 			</button>{' '}
 			•
-			<img src={texlyreLogo} className='logo' alt={t('RaiTEX logo')} />{' '}
+			<img src={raitexLogo} className='logo' alt={t('RaiTEX logo')} />{' '}
 			{`v${__APP_VERSION__}`} •{' '}
 			<a
 				href='https://github.com/TeXlyre/texlyre'

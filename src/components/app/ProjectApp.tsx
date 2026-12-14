@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '@/i18n';
 import { createNamedLogger } from '@/logging';
 import { typesetterRegistryService } from '../../services/TypesetterRegistryService';
-import texlyreLogo from '../../assets/images/TeXlyre_notext.png';
+import raitexLogo from '../../assets/images/raitex-logo.png';
 import { useAuth } from '../../hooks/useAuth';
 import { useProperties } from '../../hooks/useProperties';
 import { useWheelScroll } from '../../hooks/useWheelScroll';
@@ -1123,7 +1123,7 @@ const ProjectApp: React.FC<ProjectManagerProps> = ({
 				</div>
 
 				<div className='header-center'>
-					<img src={texlyreLogo} className='logo' alt={t('RaiTEX logo')} />
+					<img src={raitexLogo} className='logo' alt={t('RaiTEX logo')} />
 					<CollaboratorAvatars accountUserId={user?.id} maxVisible={2} />
 				</div>
 

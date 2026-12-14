@@ -125,7 +125,7 @@ if (
 			if (registration.active) {
 				registration.active.postMessage({
 					type: 'CACHE_URLS',
-					urls: [`${BASE_PATH}/assets/images/TeXlyre_notext_192.png`],
+					urls: [`${BASE_PATH}/assets/images/raitex-logo-192.png`],
 				});
 			}
 		} catch (error) {

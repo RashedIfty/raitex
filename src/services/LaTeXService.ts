@@ -7,8 +7,8 @@ import {
 	swiftLaTeXService,
 	type SwiftEngineType,
 } from '../extensions/swiftlatex/SwiftLaTeXService';
-import { busyTexService } from '../extensions/texlyre-busytex/BusyTeXService';
-import type { BusyTeXEngineType } from '../extensions/texlyre-busytex/BusyTeXEngine';
+import { busyTexService } from '../extensions/busytex/BusyTeXService';
+import type { BusyTeXEngineType } from '../extensions/busytex/BusyTeXEngine';
 import type { CompileResult } from '../types/compilation';
 import type { FileNode } from '../types/files';
 import { downloadFiles } from '../utils/archiveUtils';

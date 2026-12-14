@@ -1,10 +1,12 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"redirects": [
-		{ "source": "/", "destination": "/texlyre/", "permanent": false }
+		{ "source": "/", "destination": "/raitex/", "permanent": false },
+		{ "source": "/texlyre", "destination": "/raitex/", "permanent": true },
+		{ "source": "/texlyre/:path*", "destination": "/raitex/:path*", "permanent": true }
 	],
 	"rewrites": [
-		{ "source": "/texlyre/", "destination": "/index.html" },
-		{ "source": "/texlyre/:path+", "destination": "/:path+" }
+		{ "source": "/raitex/", "destination": "/index.html" },
+		{ "source": "/raitex/:path+", "destination": "/:path+" }
 	]
 }

@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 async function loadConfig() {
-	const configPath = join(__dirname, '..', 'texlyre.config.ts');
+	const configPath = join(__dirname, '..', 'raitex.config.ts');
 	const { default: config } = await import(pathToFileURL(configPath).href);
 	return config;
 }
@@ -47,7 +47,7 @@ const airgapAllowedProtocols = unique([
 
 const generatedBlock = `// These constants are automatically generated. Do not edit directly.
 // Generated on: ${generatedAt}
-const CACHE_NAME = \`texlyre-v${version}\`;
+const CACHE_NAME = \`raitex-v${version}\`;
 const BASE_PATH = '${basePath}';
 const FONTS_CACHE_NAME = 'fonts-cache-v1';
 const AIRGAP_ALLOWED_DOMAINS = ${JSON.stringify(airgapAllowedDomains, null, '\t')};

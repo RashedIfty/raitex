@@ -7,7 +7,7 @@ import * as Y from 'yjs';
 import { setAccountControlRoomProvider } from '@chelys/peer/AccountControlRoom';
 import {
 	getNativeScopeControl,
-	hasRemoteTexlyrePeer,
+	hasRemoteRaitexPeer,
 	peerKind,
 	scopedPeerOptions,
 } from '@chelys/peer/NativeScope';
@@ -398,7 +398,7 @@ class ChelysAccountSyncService {
 
 		const healthy =
 			state.connectedNativePeers > 0 ||
-			hasRemoteTexlyrePeer(connection.awareness);
+			hasRemoteRaitexPeer(connection.awareness);
 		if (healthy) {
 			state.hadHealthyPeer = true;
 			this.cancelRecovery();
@@ -434,7 +434,7 @@ class ChelysAccountSyncService {
 				current !== connection ||
 				!state ||
 				state.connectedNativePeers > 0 ||
-				hasRemoteTexlyrePeer(connection.awareness) ||
+				hasRemoteRaitexPeer(connection.awareness) ||
 				!this.desired
 			) {
 				return;

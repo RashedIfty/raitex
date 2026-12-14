@@ -49,7 +49,7 @@ describe('describeEditorFocus', () => {
 
 	it('names the file and the cursor line or selection', () => {
 		expect(describeEditorFocus({ focus: file, cursor: null })).toBe(
-			'<editor_context>\nThe user has /sec/a.tex open in the TeXlyre editor.\n</editor_context>',
+			'<editor_context>\nThe user has /sec/a.tex open in the RaiTEX editor.\n</editor_context>',
 		);
 		expect(
 			describeEditorFocus({
@@ -69,7 +69,7 @@ describe('describeEditorFocus', () => {
 	it('says when the tools cannot reach an open document', () => {
 		const notes = { kind: 'document' as const, documentId: 'd1', name: 'Notes' };
 		expect(describeEditorFocus({ focus: notes, cursor: { line: 1 } })).toBe(
-			'<editor_context>\nThe user has the TeXlyre document "Notes" open, with the cursor on line 1. ' +
+			'<editor_context>\nThe user has the RaiTEX document "Notes" open, with the cursor on line 1. ' +
 				"It isn't a project file, so the project tools can't read it.\n</editor_context>",
 		);
 		expect(editorFocusLabel({ focus: notes, cursor: null })).toBe('Notes');
@@ -83,11 +83,11 @@ describe('describeEditorFocus', () => {
 			path: '/main.tex',
 		};
 		expect(describeEditorFocus({ focus: linked, cursor: { line: 2 } })).toContain(
-			'The user has /main.tex open in the TeXlyre editor, with the cursor on line 2.',
+			'The user has /main.tex open in the RaiTEX editor, with the cursor on line 2.',
 		);
 		const pdf = { kind: 'file' as const, fileId: 'f2', path: '/fig.pdf', binary: true };
 		expect(describeEditorFocus({ focus: pdf, cursor: null })).toContain(
-			'The user is viewing /fig.pdf in TeXlyre.',
+			'The user is viewing /fig.pdf in RaiTEX.',
 		);
 		expect(editorFocusLabel({ focus: pdf, cursor: { line: 3 } })).toBe('fig.pdf');
 		expect(describeEditorFocus({ focus: null, cursor: null })).toBeNull();

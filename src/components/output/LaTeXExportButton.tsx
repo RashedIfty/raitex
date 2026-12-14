@@ -20,7 +20,7 @@ import {
 } from '../../utils/fileUtils';
 import { fileStoreService } from '../../services/FileStoreService';
 import { latexService } from '../../services/LaTeXService';
-import { BUSYTEX_BUNDLE_LABELS } from '../../extensions/texlyre-busytex/BusyTeXService';
+import { BUSYTEX_BUNDLE_LABELS } from '../../extensions/busytex/BusyTeXService';
 import {
 	ChevronDownIcon,
 	ExportIcon,

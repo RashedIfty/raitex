@@ -2,7 +2,7 @@ import type { Awareness } from 'y-protocols/awareness';
 
 import {
     getNativeScopeControl,
-    hasRemoteTexlyrePeer,
+    hasRemoteRaitexPeer,
     peerKind,
     scopedPeerOptions,
 } from '@chelys/peer/NativeScope';
@@ -26,7 +26,7 @@ const awarenessWith = (
         getStates: () => new Map(states),
     }) as unknown as Awareness;
 
-const texlyrePeer = { accountPeer: { kind: 'texlyre' } };
+const raitexPeer = { accountPeer: { kind: 'texlyre' } };
 const chelysPeer = { accountPeer: { kind: 'chelys' } };
 
 describe('Native Scope', () => {
@@ -106,40 +106,40 @@ describe('Native Scope', () => {
         });
     });
 
-    describe('hasRemoteTexlyrePeer', () => {
-        it('should find a remote TeXlyre peer', () => {
+    describe('hasRemoteRaitexPeer', () => {
+        it('should find a remote RaiTEX peer', () => {
             const awareness = awarenessWith(1, [
                 [1, chelysPeer],
-                [2, texlyrePeer],
+                [2, raitexPeer],
             ]);
 
-            expect(hasRemoteTexlyrePeer(awareness)).toBe(true);
+            expect(hasRemoteRaitexPeer(awareness)).toBe(true);
         });
 
-        it('should ignore the local client even when it is TeXlyre', () => {
-            const awareness = awarenessWith(1, [[1, texlyrePeer]]);
+        it('should ignore the local client even when it is RaiTEX', () => {
+            const awareness = awarenessWith(1, [[1, raitexPeer]]);
 
-            expect(hasRemoteTexlyrePeer(awareness)).toBe(false);
+            expect(hasRemoteRaitexPeer(awareness)).toBe(false);
         });
 
         it('should ignore remote Chelys peers', () => {
             const awareness = awarenessWith(1, [[2, chelysPeer]]);
 
-            expect(hasRemoteTexlyrePeer(awareness)).toBe(false);
+            expect(hasRemoteRaitexPeer(awareness)).toBe(false);
         });
 
         it('should tolerate states without a peer', () => {
             const awareness = awarenessWith(1, [
                 [2, {}],
                 [3, { accountPeer: null }],
-                [4, texlyrePeer],
+                [4, raitexPeer],
             ]);
 
-            expect(hasRemoteTexlyrePeer(awareness)).toBe(true);
+            expect(hasRemoteRaitexPeer(awareness)).toBe(true);
         });
 
         it('should report false for an empty room', () => {
-            expect(hasRemoteTexlyrePeer(awarenessWith(1, []))).toBe(false);
+            expect(hasRemoteRaitexPeer(awarenessWith(1, []))).toBe(false);
         });
     });
 });

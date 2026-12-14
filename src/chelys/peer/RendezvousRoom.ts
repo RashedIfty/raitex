@@ -6,7 +6,7 @@ import * as Y from 'yjs';
 import { createNamedLogger } from '@/logging';
 import {
 	getNativeScopeControl,
-	hasRemoteTexlyrePeer,
+	hasRemoteRaitexPeer,
 	peerKind,
 	scopedPeerOptions,
 } from './NativeScope';
@@ -172,9 +172,9 @@ const observeNativeScope = (entry: SharedEntry): void => {
 		if (entry.stopped) return;
 
 		const connectedPeers = control.getConnectedCount(scopeId);
-		const hasTexlyrePeer = hasRemoteTexlyrePeer(entry.connection.awareness);
+		const hasRaitexPeer = hasRemoteRaitexPeer(entry.connection.awareness);
 
-		if (connectedPeers > 0 || hasTexlyrePeer) {
+		if (connectedPeers > 0 || hasRaitexPeer) {
 			if (connectedPeers > 0) entry.hadHealthyPeer = true;
 			cancelRecovery(entry);
 			return;
@@ -240,9 +240,9 @@ function scheduleRecovery(entry: SharedEntry): void {
 		const connectedPeers = scopeId
 			? (getNativeScopeControl()?.getConnectedCount(scopeId) ?? 0)
 			: 0;
-		const hasTexlyrePeer = hasRemoteTexlyrePeer(entry.connection.awareness);
+		const hasRaitexPeer = hasRemoteRaitexPeer(entry.connection.awareness);
 
-		if (connectedPeers === 0 && !hasTexlyrePeer) {
+		if (connectedPeers === 0 && !hasRaitexPeer) {
 			queueRestart(entry);
 		}
 	}, delay);

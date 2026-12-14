@@ -36,7 +36,7 @@ const peerState = (peer: unknown): unknown => ({ accountPeer: peer });
 
 describe('Session Contract', () => {
     describe('wire constants', () => {
-        it('should keep the identifiers Chelys and TeXlyre agree on', () => {
+        it('should keep the identifiers Chelys and RaiTEX agree on', () => {
             expect(SESSIONS_MAP_NAME).toBe('chelys_service_sessions');
             expect(HOSTS_AWARENESS_FIELD).toBe('chelysServiceHosts');
             expect(HOST_PROBE_MESSAGE).toBe(

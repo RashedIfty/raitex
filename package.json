@@ -1,13 +1,13 @@
 {
-	"name": "texlyre",
+	"name": "raitex",
 	"private": true,
 	"version": "0.15.0",
-	"description": "A local-first LaTeX & Typst collaborative web editor ",
+	"description": "RaiTEX: a local-first LaTeX & Typst collaborative web editor (based on TeXlyre)",
 	"author": "Fares Abawi <fares@abawi.me> (https://abawi.me)",
 	"license": "AGPL-3.0-or-later",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/texlyre/texlyre.git"
+		"url": "https://github.com/RashedIfty/raitex.git"
 	},
 	"type": "module",
 	"packageManager": "pnpm@10.20.0",

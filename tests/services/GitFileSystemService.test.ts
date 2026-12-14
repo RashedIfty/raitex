@@ -227,7 +227,7 @@ describe('GitFileSystemService', () => {
 		expect(fileSystem.copyDiskToPrivate).not.toHaveBeenCalled();
 	});
 
-	it('prunes only TeXlyre-managed Git root entries from the linked folder', async () => {
+	it('prunes only RaiTEX-managed Git root entries from the linked folder', async () => {
 		const fileSystem = gitFileSystemService.get('disk-prune-project') as any;
 		fileSystem.privateFs.promises.readdir.mockResolvedValue([]);
 		const removeEntry = jest.fn(async () => undefined);

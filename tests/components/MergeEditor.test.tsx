@@ -40,7 +40,7 @@ describe('MergeEditor', () => {
 		jest.clearAllMocks();
 	});
 
-	it('uses the TeXlyre editor extension pipeline for both sides', () => {
+	it('uses the RaiTEX editor extension pipeline for both sides', () => {
 		render(
 			<MergeEditor
 				fileName='/chapters/main.tex'
