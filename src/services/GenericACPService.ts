@@ -42,7 +42,7 @@ export const DEFAULT_ACP_CWD = '/texlyre';
 // HTTP MCP client to the project tools served here.
 export const TEXLYRE_MCP_METHOD = '_texlyre/mcp';
 
-const CLIENT_INFO = { name: 'texlyre', title: 'TeXlyre', version: '1' };
+const CLIENT_INFO = { name: 'texlyre', title: 'RaiTEX', version: '1' };
 
 const CLIENT_CAPABILITIES: ACPClientCapabilities = {
 	fs: { readTextFile: true, writeTextFile: true },
@@ -215,7 +215,7 @@ export class GenericACPService extends ExternalServiceBase<ACPServerConfig> {
 		if (response.protocolVersion !== ACP_PROTOCOL_VERSION) {
 			this.disconnect(configId);
 			throw new Error(
-				`${config.name} speaks ACP v${response.protocolVersion}, TeXlyre needs v${ACP_PROTOCOL_VERSION}`,
+				`${config.name} speaks ACP v${response.protocolVersion}, RaiTEX needs v${ACP_PROTOCOL_VERSION}`,
 			);
 		}
 
@@ -544,7 +544,7 @@ export class GenericACPService extends ExternalServiceBase<ACPServerConfig> {
 			default:
 				throw new RpcError(
 					JSON_RPC_METHOD_NOT_FOUND,
-					`TeXlyre does not implement ${method}`,
+					`RaiTEX does not implement ${method}`,
 				);
 		}
 	}

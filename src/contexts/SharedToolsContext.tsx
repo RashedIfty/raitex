@@ -576,7 +576,7 @@ export const SharedToolsProvider: React.FC<SharedToolsProviderProps> = ({
 				try {
 					if (!storageUnlocked) {
 						const password = await promptForPassword(
-							t('Enter your TeXlyre password to unlock encrypted storage:'),
+							t('Enter your RaiTEX password to unlock encrypted storage:'),
 						);
 						if (!password) return;
 						await unlockStorage(password);

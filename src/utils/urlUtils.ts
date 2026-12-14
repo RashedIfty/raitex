@@ -66,8 +66,8 @@ export function buildUrlWithFragments(
 	return url;
 }
 
-export function getProjectName(fallback = 'TeXlyre'): string {
-	if (document.title && document.title !== 'TeXlyre') {
+export function getProjectName(fallback = 'RaiTEX'): string {
+	if (document.title && document.title !== 'RaiTEX') {
 		return document.title;
 	}
 

@@ -1,4 +1,12 @@
-# TeXlyre
+# RaiTEX
+
+RaiTEX is a personal LaTeX and Typst editor that runs in the browser. Live site: https://texlyre.vercel.app/texlyre/
+
+RaiTEX is a modified version of [TeXlyre](https://github.com/TeXlyre/texlyre) and, like TeXlyre, is licensed under the [GNU AGPL-3.0](LICENSE). The upstream project documentation follows.
+
+---
+
+## About the upstream project (TeXlyre)
 
 A **[local-first](https://www.inkandswitch.com/essay/local-first/)** real-time [LaTeX](https://www.latex-project.org/) and [Typst](https://typst.app) collaboration platform with offline editing capabilities. Built with React, TypeScript, and Yjs for collaborative document editing.
 

@@ -345,7 +345,7 @@ export const SecretsProvider: React.FC<SecretsProviderProps> = ({
 			return new Promise((resolve) => {
 				setPasswordModalMessage(
 					message ||
-						t('Enter your TeXlyre password to access encrypted secrets:'),
+						t('Enter your RaiTEX password to access encrypted secrets:'),
 				);
 				setPasswordResolve(() => resolve);
 				setIsPasswordModalOpen(true);

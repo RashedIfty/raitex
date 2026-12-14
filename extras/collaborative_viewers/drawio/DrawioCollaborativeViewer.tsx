@@ -229,7 +229,7 @@ const DrawioCollaborativeViewer: React.FC<CollaborativeViewerProps> = ({
 					}
 
 					text = `<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="${new Date().toISOString()}" agent="TeXlyre" version="1.0.0" type="device">
+<mxfile host="app.diagrams.net" modified="${new Date().toISOString()}" agent="RaiTEX" version="1.0.0" type="device">
   <diagram name="Page-1" id="page-1">
     <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>

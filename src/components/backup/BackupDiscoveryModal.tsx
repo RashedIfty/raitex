@@ -113,7 +113,7 @@ const BackupDiscoveryModal: React.FC<BackupDiscoveryModalProps> = ({
 				<div className='ui-message' data-tone='info'>
 					<p>
 						{t(
-							'We found {count} project in your backup that are not on TeXlyre. Would you like to import them?',
+							'We found {count} project in your backup that are not on RaiTEX. Would you like to import them?',
 							{ count: discoveredProjects.length },
 						)}
 					</p>

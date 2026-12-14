@@ -896,7 +896,7 @@ const GitLabBackupModal: React.FC<GitLabBackupModalProps> = ({
 								<div>
 									<p>
 										{t(
-											'GitLab backup stores your TeXlyre data in a GitLab repository:',
+											'GitLab backup stores your RaiTEX data in a GitLab repository:',
 										)}
 									</p>
 									<ul>
@@ -921,7 +921,7 @@ const GitLabBackupModal: React.FC<GitLabBackupModalProps> = ({
 										</li>
 										<li>
 											{t(
-												'Your GitLab token is encrypted and stored securely with your TeXlyre password',
+												'Your GitLab token is encrypted and stored securely with your RaiTEX password',
 											)}
 										</li>
 										<li>

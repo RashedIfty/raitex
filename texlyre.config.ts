@@ -2,7 +2,7 @@
 import type { TexlyreConfig } from '@/types/texlyre';
 
 const config: TexlyreConfig = {
-    title: 'TeXlyre',
+    title: 'RaiTEX',
     tagline: 'A local-first LaTeX & Typst collaborative web editor',
     url: 'https://rashedifty.github.io',
     baseUrl: '/texlyre/',

@@ -57,14 +57,14 @@ const YjsLinkImportModal: React.FC<YjsLinkImportModalProps> = ({
 		setError(null);
 
 		if (!yjsInput.trim()) {
-			setError(t('Please enter a TeXlyre link'));
+			setError(t('Please enter a RaiTEX link'));
 			return;
 		}
 
 		const normalized = normalizeYjsInput(yjsInput);
 
 		if (!normalized) {
-			setError(t('Invalid TeXlyre link format'));
+			setError(t('Invalid RaiTEX link format'));
 			return;
 		}
 
@@ -82,7 +82,7 @@ const YjsLinkImportModal: React.FC<YjsLinkImportModalProps> = ({
 		<Modal
 			isOpen={isOpen}
 			onClose={handleClose}
-			title={t('Open TeXlyre Link')}
+			title={t('Open RaiTEX Link')}
 			icon={ShareIcon}
 			size='medium'
 		>
@@ -98,9 +98,9 @@ const YjsLinkImportModal: React.FC<YjsLinkImportModalProps> = ({
 				)}
 
 				<div className='ui-field' data-spacing='section'>
-					<label htmlFor='yjs-link-input'>{t('TeXlyre Link')}</label>
+					<label htmlFor='yjs-link-input'>{t('RaiTEX Link')}</label>
 					<p className='ui-field-hint'>
-						{t('Enter the full TeXlyre link, partial link, or just the YJS ID')}
+						{t('Enter the full RaiTEX link, partial link, or just the YJS ID')}
 					</p>
 					<input
 						type='text'
@@ -120,7 +120,7 @@ const YjsLinkImportModal: React.FC<YjsLinkImportModalProps> = ({
 				<div className='ui-message' data-tone='info'>
 					<p>
 						{t(
-							'This will open the shared project associated with this TeXlyre link. The project owner must be online to sync data via peer-to-peer connection.',
+							'This will open the shared project associated with this RaiTEX link. The project owner must be online to sync data via peer-to-peer connection.',
 						)}
 					</p>
 				</div>

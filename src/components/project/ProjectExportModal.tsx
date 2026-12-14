@@ -182,10 +182,10 @@ const ProjectExportModal: React.FC<ProjectExportModalProps> = ({
 							/>
 							<FileTextIcon />
 							<div className='ui-stack' data-gap='xs'>
-								<strong>{t('TeXlyre Format')}</strong>
+								<strong>{t('RaiTEX Format')}</strong>
 								<p className='ui-note'>
 									{t(
-										'Complete project export including documents, collaboration data, and files. Can be imported back into TeXlyre.',
+										'Complete project export including documents, collaboration data, and files. Can be imported back into RaiTEX.',
 									)}
 								</p>
 							</div>

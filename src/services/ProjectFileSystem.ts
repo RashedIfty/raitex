@@ -93,7 +93,7 @@ export const replaceYText = (ytext: Y.Text, next: string): void => {
 const assertWritable = (projectPath: string): void => {
 	if (isTemporaryFile(projectPath)) {
 		throw new Error(
-			`${projectPath} is managed by TeXlyre and cannot be changed`,
+			`${projectPath} is managed by RaiTEX and cannot be changed`,
 		);
 	}
 };

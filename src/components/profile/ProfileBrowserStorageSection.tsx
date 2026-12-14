@@ -277,7 +277,7 @@ const BrowserStorageSection: React.FC<BrowserStorageSectionProps> = ({
 
 	const persistenceHelp = !isStandalone
 		? t(
-				'Install TeXlyre as an app to enable this option. Your projects are still saved locally in this browser.',
+				'Install RaiTEX as an app to enable this option. Your projects are still saved locally in this browser.',
 			)
 		: t(
 				'Your browser does not support protecting local data from automatic deletion.',
@@ -287,7 +287,7 @@ const BrowserStorageSection: React.FC<BrowserStorageSectionProps> = ({
 		<>
 			<p>
 				{t(
-					'TeXlyre cannot disable persistent storage after your browser grants it.',
+					'RaiTEX cannot disable persistent storage after your browser grants it.',
 				)}
 			</p>
 			<p>
@@ -295,7 +295,7 @@ const BrowserStorageSection: React.FC<BrowserStorageSectionProps> = ({
 			</p>
 			<p>
 				{t(
-					'Use your browser settings to clear TeXlyre site data. This deletes local projects and other local TeXlyre data, so export anything you need first.',
+					'Use your browser settings to clear RaiTEX site data. This deletes local projects and other local RaiTEX data, so export anything you need first.',
 				)}
 			</p>
 			<p>
@@ -312,7 +312,7 @@ const BrowserStorageSection: React.FC<BrowserStorageSectionProps> = ({
 			{isStandalone && browserStorageHelp.appUrl && (
 				<p>
 					{t(
-						'Installed Chromium apps may receive persistent storage again while they remain installed. To fully return to best-effort storage, uninstall the TeXlyre app as well.',
+						'Installed Chromium apps may receive persistent storage again while they remain installed. To fully return to best-effort storage, uninstall the RaiTEX app as well.',
 					)}{' '}
 					<a
 						href={browserStorageHelp.appUrl}
@@ -456,7 +456,7 @@ const BrowserStorageSection: React.FC<BrowserStorageSectionProps> = ({
 						<strong>
 							{t('Browser: ')} {browserName}
 						</strong>
-						<p>{t('Manage or delete TeXlyre data stored by this browser.')}</p>
+						<p>{t('Manage or delete RaiTEX data stored by this browser.')}</p>
 						<a
 							href={browserStorageHelp.storageUrl}
 							target='_blank'

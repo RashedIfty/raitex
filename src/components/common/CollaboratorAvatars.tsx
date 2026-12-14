@@ -153,7 +153,7 @@ const CollaboratorAvatars: React.FC<CollaboratorAvatarsProps> = ({
 				? `Chelys · ${t('Account')}`
 				: 'Chelys'
 			: collab.peerKind === 'texlyre'
-				? 'TeXlyre'
+				? 'RaiTEX'
 				: t('Unknown');
 
 	const renderTooltipContent = (collab: CollaboratorState) => (

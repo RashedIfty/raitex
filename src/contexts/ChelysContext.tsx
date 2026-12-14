@@ -103,7 +103,7 @@ export const ChelysProvider: React.FC<ChelysProviderProps> = ({ children }) => {
 
 	const [isPrfPromptOpen, setIsPrfPromptOpen] = useState(false);
 	const prfPasswordModalMessage = t(
-		'Enter your TeXlyre password to finish connecting Chelys:',
+		'Enter your RaiTEX password to finish connecting Chelys:',
 	);
 	const prfPasswordModalTitle = t('Connect Chelys');
 

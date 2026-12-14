@@ -59,8 +59,8 @@ const ServiceStatusBanner: React.FC = () => {
 				<div className='ui-stack' data-gap='xs'>
 					<strong>
 						{status.status === 'down'
-							? t('Some TeXlyre services are unavailable')
-							: t('Some TeXlyre services are degraded')}
+							? t('Some RaiTEX services are unavailable')
+							: t('Some RaiTEX services are degraded')}
 					</strong>
 					<div className='ui-note'>
 						{t('Affected services:')} {status.down + status.degraded}

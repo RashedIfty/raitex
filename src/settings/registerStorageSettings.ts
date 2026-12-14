@@ -29,7 +29,7 @@ export function useRegisterStorageSettings() {
 			type: 'number',
 			label: t('Storage warning threshold'),
 			description: t(
-				'Warn when this percentage of the storage the browser grants TeXlyre is in use',
+				'Warn when this percentage of the storage the browser grants RaiTEX is in use',
 			),
 			defaultValue:
 				(batchedSettings['storage-warning-threshold'] as number) ?? 85,

@@ -218,7 +218,7 @@ class FileHandlerService {
 					annotationSpans: localStripped.spans,
 				},
 			],
-			{ keepLocal: t('Keep Folder'), keepRemote: t('Keep TeXlyre') },
+			{ keepLocal: t('Keep Folder'), keepRemote: t('Keep RaiTEX') },
 		);
 
 		const resolution = resolutions?.get(file.path);

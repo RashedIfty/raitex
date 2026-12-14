@@ -118,7 +118,7 @@ export function authorForUser(user: User | null): {
 	email: string;
 } {
 	return {
-		name: user?.name?.trim() || user?.username?.trim() || 'TeXlyre User',
+		name: user?.name?.trim() || user?.username?.trim() || 'RaiTEX User',
 		email: user?.email?.trim() || DEFAULT_EMAIL,
 	};
 }

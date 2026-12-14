@@ -360,8 +360,8 @@ const ProjectImportModal: React.FC<ProjectImportModalProps> = ({
 								>
 									<ShareIcon />
 									<div>
-										<strong>{t('From TeXlyre Link')}</strong>
-										<p>{t('Open a shared project using its TeXlyre link')}</p>
+										<strong>{t('From RaiTEX Link')}</strong>
+										<p>{t('Open a shared project using its RaiTEX link')}</p>
 									</div>
 								</label>
 
@@ -390,7 +390,7 @@ const ProjectImportModal: React.FC<ProjectImportModalProps> = ({
 										<strong>{t('From Archive File')}</strong>
 										<p>
 											{t(
-												'Import projects from a TeXlyre export archive: Supports LaTeX and Typst',
+												'Import projects from a RaiTEX export archive: Supports LaTeX and Typst',
 											)}
 										</p>
 									</div>

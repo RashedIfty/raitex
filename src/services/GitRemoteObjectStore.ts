@@ -492,7 +492,7 @@ export class GitRemoteObjectStore {
 		});
 		if (localOid !== remote.oid) {
 			throw new Error(
-				`Remote commit ${remote.oid} was reconstructed but isomorphic-git wrote ${localOid}. TeXlyre will not alias different Git object IDs.`,
+				`Remote commit ${remote.oid} was reconstructed but isomorphic-git wrote ${localOid}. RaiTEX will not alias different Git object IDs.`,
 			);
 		}
 		remoteToLocal.set(remote.oid, remote.oid);

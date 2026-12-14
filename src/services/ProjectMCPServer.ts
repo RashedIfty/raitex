@@ -14,10 +14,10 @@ const SUPPORTED_PROTOCOL_VERSIONS = [
 	'2024-11-05',
 ];
 
-const SERVER_INFO = { name: 'texlyre', title: 'TeXlyre project', version: '1' };
+const SERVER_INFO = { name: 'texlyre', title: 'RaiTEX project', version: '1' };
 
 const INSTRUCTIONS =
-	'These tools are the only way to reach the TeXlyre project the user has open. ' +
+	'These tools are the only way to reach the RaiTEX project the user has open. ' +
 	'Project files live in the browser, not on disk: paths are project paths such ' +
 	'as "/main.tex". Prefer edit_file for changes so collaborators editing the same ' +
 	'document keep their work; use write_file only to create files or replace one wholesale. ' +
@@ -266,7 +266,7 @@ export class ProjectMCPServer {
 				name: 'list_files',
 				title: 'List project files',
 				description:
-					'List every file and directory in the open TeXlyre project.',
+					'List every file and directory in the open RaiTEX project.',
 				inputSchema: { type: 'object', properties: {} },
 				annotations: { readOnlyHint: true },
 				run: async () => {

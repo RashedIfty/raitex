@@ -49,10 +49,10 @@ const AuthApp: React.FC<AuthContainerProps> = ({ onAuthSuccess }) => {
 						<img
 							src={texlyreLogo}
 							className='auth-logo'
-							alt={t('TeXlyre logo')}
+							alt={t('RaiTEX logo')}
 						/>
 					</div>
-					<h1>{t('TeXlyre')}</h1>
+					<h1>{t('RaiTEX')}</h1>
 					<div className='auth-header-controls ui-actions'>
 						<LanguageToggleButton className='auth-language-toggle' />
 						<ThemeToggleButton className='auth-theme-toggle' />
@@ -86,7 +86,7 @@ const AuthApp: React.FC<AuthContainerProps> = ({ onAuthSuccess }) => {
 				>
 					<p>
 						{t(
-							'Your account and projects stay private in this browser. TeXlyre is',
+							'Your account and projects stay private in this browser. RaiTEX is',
 						)}
 						&nbsp;
 						<a

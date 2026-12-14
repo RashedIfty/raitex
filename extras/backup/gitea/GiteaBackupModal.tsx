@@ -902,7 +902,7 @@ const GiteaBackupModal: React.FC<GiteaBackupModalProps> = ({
 								<div>
 									<p>
 										{t(
-											'Gitea backup stores your TeXlyre data in a Gitea repository:',
+											'Gitea backup stores your RaiTEX data in a Gitea repository:',
 										)}
 									</p>
 									<ul>
@@ -927,7 +927,7 @@ const GiteaBackupModal: React.FC<GiteaBackupModalProps> = ({
 										</li>
 										<li>
 											{t(
-												'Your Gitea token is encrypted and stored securely with your TeXlyre password',
+												'Your Gitea token is encrypted and stored securely with your RaiTEX password',
 											)}
 										</li>
 										<li>

@@ -906,7 +906,7 @@ const GitHubBackupModal: React.FC<GitHubBackupModalProps> = ({
 								<div>
 									<p>
 										{t(
-											'GitHub backup stores your TeXlyre data in a GitHub repository:',
+											'GitHub backup stores your RaiTEX data in a GitHub repository:',
 										)}
 									</p>
 									<ul>
@@ -931,7 +931,7 @@ const GitHubBackupModal: React.FC<GitHubBackupModalProps> = ({
 										</li>
 										<li>
 											{t(
-												'Your GitHub token is encrypted and stored securely with your TeXlyre password',
+												'Your GitHub token is encrypted and stored securely with your RaiTEX password',
 											)}
 										</li>
 										<li>

@@ -335,7 +335,7 @@ const ShareTargetModal: React.FC<ShareTargetModalProps> = ({
 				>
 					<p>
 						{t(
-							'TeXlyre project archive detected. Projects will be imported using their original names.',
+							'RaiTEX project archive detected. Projects will be imported using their original names.',
 						)}
 					</p>
 				</div>

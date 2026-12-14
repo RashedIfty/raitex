@@ -131,7 +131,7 @@ export function useProjectRemoteServices() {
 				if (attachment) {
 					if (!unlocked) {
 						const password = await promptForPassword(
-							t('Enter your TeXlyre password to unlock encrypted storage:'),
+							t('Enter your RaiTEX password to unlock encrypted storage:'),
 						);
 						if (!password)
 							throw new Error(t('Storage credentials are not unlocked'));

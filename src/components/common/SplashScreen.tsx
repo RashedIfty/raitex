@@ -26,12 +26,12 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ isVisible }) => {
 		<div className={`splash-screen ${themeLoaded ? 'theme-loaded' : ''}`}>
 			<div className='splash-content'>
 				<div className='splash-logo'>
-					<img src={texlyreLogo} alt={t('TeXlyre')} />
+					<img src={texlyreLogo} alt={t('RaiTEX')} />
 				</div>
-				<h1 className='splash-title'>{t('TeXlyre')}</h1>
+				<h1 className='splash-title'>{t('RaiTEX')}</h1>
 				<div className='splash-loading'>
 					<div className='loading-spinner' />
-					<p>{t('Loading TeXlyre...')}</p>
+					<p>{t('Loading RaiTEX...')}</p>
 				</div>
 			</div>
 		</div>

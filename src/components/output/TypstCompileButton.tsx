@@ -410,13 +410,13 @@ const TypstCompileButton: React.FC<TypstCompileButtonProps> = ({
 		const target = mainFile ?? effectiveMainFile;
 		if (!target) {
 			respond(
-				'This Typst project has no .typ main file. Pass main_file; if the project holds LaTeX, ask the user to change its type to LaTeX in TeXlyre (pencil icon next to the project name).',
+				'This Typst project has no .typ main file. Pass main_file; if the project holds LaTeX, ask the user to change its type to LaTeX in RaiTEX (pencil icon next to the project name).',
 			);
 			return;
 		}
 		if (!isTypstFile(target)) {
 			respond(
-				`${target} is not a Typst file (.typ). This is a Typst project; to compile LaTeX, ask the user to change its type to LaTeX in TeXlyre (pencil icon next to the project name).`,
+				`${target} is not a Typst file (.typ). This is a Typst project; to compile LaTeX, ask the user to change its type to LaTeX in RaiTEX (pencil icon next to the project name).`,
 			);
 			return;
 		}

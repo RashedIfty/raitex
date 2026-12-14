@@ -105,12 +105,12 @@ export const describeEditorFocus = ({
 	if (!focus) return null;
 	let sentence: string;
 	if (focus.kind === 'file' && focus.binary) {
-		sentence = `The user is viewing ${focus.path} in TeXlyre.`;
+		sentence = `The user is viewing ${focus.path} in RaiTEX.`;
 	} else if (focus.kind === 'file' || focus.path) {
-		sentence = `The user has ${focus.path} open in the TeXlyre editor${where(cursor)}.`;
+		sentence = `The user has ${focus.path} open in the RaiTEX editor${where(cursor)}.`;
 	} else {
 		sentence =
-			`The user has the TeXlyre document "${focus.name}" open${where(cursor)}. ` +
+			`The user has the RaiTEX document "${focus.name}" open${where(cursor)}. ` +
 			"It isn't a project file, so the project tools can't read it.";
 	}
 	return `<editor_context>\n${sentence}\n</editor_context>`;

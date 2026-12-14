@@ -98,7 +98,7 @@ export function useRegisterTypstSettings() {
 			type: 'checkbox',
 			label: t('Allow remote content in Typst output'),
 			description: t(
-				'Allow Typst SVG output to keep references to remote images, media, and other external resources. Air-gap mode may still block remote content in TeXlyre previews.',
+				'Allow Typst SVG output to keep references to remote images, media, and other external resources. Air-gap mode may still block remote content in RaiTEX previews.',
 			),
 			defaultValue: initialAllowRemoteContent,
 		});

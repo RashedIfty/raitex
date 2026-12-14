@@ -277,7 +277,7 @@ const ProjectApp: React.FC<ProjectManagerProps> = ({
 
 		void (async () => {
 			const password = await promptForPassword(
-				t('Enter your TeXlyre password to unlock encrypted storage:'),
+				t('Enter your RaiTEX password to unlock encrypted storage:'),
 			);
 			if (storageUnlockAttemptRef.current !== attemptId || !password) return;
 			try {
@@ -1122,9 +1122,7 @@ const ProjectApp: React.FC<ProjectManagerProps> = ({
 				</div>
 
 				<div className='header-center'>
-					<a href='https://texlyre.org' target='_blank' rel='noreferrer'>
-						<img src={texlyreLogo} className='logo' alt={t('TeXlyre logo')} />
-					</a>
+					<img src={texlyreLogo} className='logo' alt={t('RaiTEX logo')} />
 					<CollaboratorAvatars accountUserId={user?.id} maxVisible={2} />
 				</div>
 

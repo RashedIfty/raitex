@@ -523,7 +523,7 @@ class GitSyncService extends GitRemoteObjectStore {
 				localBaseOid = remoteHead;
 			else {
 				throw new Error(
-					'Pull this remote once before pushing so TeXlyre can establish a synchronization base.',
+					'Pull this remote once before pushing so RaiTEX can establish a synchronization base.',
 				);
 			}
 		}
@@ -623,7 +623,7 @@ class GitSyncService extends GitRemoteObjectStore {
 			);
 			if (canonical.tree !== local.tree) {
 				throw new Error(
-					'The provider changed the pushed file tree. TeXlyre will not replace the local commit with a different snapshot.',
+					'The provider changed the pushed file tree. RaiTEX will not replace the local commit with a different snapshot.',
 				);
 			}
 			remoteByLocal.set(localOid, created.oid);

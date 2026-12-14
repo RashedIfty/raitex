@@ -37,7 +37,7 @@ export function useRegisterFileTreeSettings() {
 			type: 'checkbox',
 			label: t('Enable internal (local) drag and drop'),
 			description: t(
-				'Allow dragging files and folders within the TeXlyre file explorer to move them',
+				'Allow dragging files and folders within the RaiTEX file explorer to move them',
 			),
 
 			defaultValue: true,

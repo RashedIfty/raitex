@@ -449,7 +449,7 @@ const GitRemoteModal: React.FC<GitRemoteModalProps> = ({
 					</label>
 					<p className='ui-note'>
 						{t(
-							'Removes TeXlyre annotation markers from files written by future Git commits. Existing commits are not changed.',
+							'Removes RaiTEX annotation markers from files written by future Git commits. Existing commits are not changed.',
 						)}
 					</p>
 

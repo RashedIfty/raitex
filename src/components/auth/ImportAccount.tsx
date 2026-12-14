@@ -37,7 +37,7 @@ const ImportAccount: React.FC<ImportAccountProps> = ({
 		}
 
 		if (!isArchiveFile(file.name)) {
-			setError(t('Please select a valid TeXlyre export archive'));
+			setError(t('Please select a valid RaiTEX export archive'));
 			return;
 		}
 

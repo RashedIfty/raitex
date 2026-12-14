@@ -157,7 +157,7 @@ export async function openSession(
 		const requesterTransportPeerId = controlConnection.peer.transportPeerId;
 		if (!requesterTransportPeerId) {
 			throw new Error(
-				'TeXlyre awareness peer has no WebRTC transport identity',
+				'RaiTEX awareness peer has no WebRTC transport identity',
 			);
 		}
 		const host = await waitForHost(
@@ -189,7 +189,7 @@ export async function openSession(
 			session.connection.peer.transportPeerId;
 		if (!requesterSessionTransportPeerId) {
 			throw new Error(
-				'TeXlyre service session has no WebRTC transport identity',
+				'RaiTEX service session has no WebRTC transport identity',
 			);
 		}
 

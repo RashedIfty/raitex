@@ -49,7 +49,7 @@ const GuestConsentModal: React.FC<GuestConsentModalProps> = ({
 		<Modal
 			isOpen={isOpen}
 			onClose={handleModalClose}
-			title={t('Try TeXlyre as Guest')}
+			title={t('Try RaiTEX as Guest')}
 			icon={UserIcon}
 			size='medium'
 		>
@@ -58,7 +58,7 @@ const GuestConsentModal: React.FC<GuestConsentModalProps> = ({
 					<h3>{t('Guest Session Information')}</h3>
 					<p>
 						{t(
-							"Guest sessions allow you to try TeXlyre's full LaTeX editing capabilities without creating an account. Here's what you need to know:",
+							"Guest sessions allow you to try RaiTEX's full LaTeX editing capabilities without creating an account. Here's what you need to know:",
 						)}
 					</p>
 

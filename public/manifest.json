@@ -1,6 +1,6 @@
 {
-  "name": "TeXlyre",
-  "short_name": "texlyre",
+  "name": "RaiTEX",
+  "short_name": "RaiTEX",
   "description": "A local-first LaTeX & Typst collaborative web editor",
   "start_url": "./",
   "display": "standalone",

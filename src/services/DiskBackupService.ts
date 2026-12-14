@@ -659,7 +659,7 @@ class DiskBackupService {
 		const resolutions = await mergeResolutionService.resolveConflicts(
 			conflicts,
 			{
-				keepLocal: t('Keep TeXlyre'),
+				keepLocal: t('Keep RaiTEX'),
 				keepRemote: t('Keep Backup'),
 			},
 		);

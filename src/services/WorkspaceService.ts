@@ -302,7 +302,7 @@ class WorkspaceService {
 			if (mergedPaths.length > 0) {
 				await workspaceActivityService.record(this.projectId, {
 					type: 'merged',
-					message: t('Applied folder changes to TeXlyre: {files}', {
+					message: t('Applied folder changes to RaiTEX: {files}', {
 						files: mergedPaths.join(', '),
 					}),
 				});
@@ -310,7 +310,7 @@ class WorkspaceService {
 			if (keptProjectPaths.length > 0) {
 				await workspaceActivityService.record(this.projectId, {
 					type: 'exported',
-					message: t('Kept TeXlyre version on disk: {files}', {
+					message: t('Kept RaiTEX version on disk: {files}', {
 						files: keptProjectPaths.join(', '),
 					}),
 				});

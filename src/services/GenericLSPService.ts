@@ -444,7 +444,7 @@ class GenericLSPService extends ExternalServiceBase<LSPServerConfig> {
 				method: 'initialize',
 				params: {
 					processId: null,
-					clientInfo: { name: 'TeXlyre' },
+					clientInfo: { name: 'RaiTEX' },
 					rootUri: clientConfig.rootUri ?? null,
 					workspaceFolders: clientConfig.workspaceFolders ?? [],
 					capabilities,

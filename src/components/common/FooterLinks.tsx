@@ -42,7 +42,7 @@ const FooterLinks: React.FC<FooterLinksProps> = ({
 			</a>{' '}
 			•{' '}
 			<a
-				href='https://github.com/TeXlyre/texlyre'
+				href='https://github.com/RashedIfty/texlyre'
 				target='_blank'
 				rel='noreferrer'
 			>
@@ -67,10 +67,18 @@ const FooterLinks: React.FC<FooterLinksProps> = ({
 				{t('Privacy')}
 			</button>{' '}
 			•
-			<a href='https://texlyre.org' target='_blank' rel='noreferrer'>
-				<img src={texlyreLogo} className='logo' alt={t('TeXlyre logo')} />
-			</a>{' '}
-			{`v${__APP_VERSION__}`}
+			<img src={texlyreLogo} className='logo' alt={t('RaiTEX logo')} />{' '}
+			{`v${__APP_VERSION__}`} •{' '}
+			<a
+				href='https://github.com/TeXlyre/texlyre'
+				target='_blank'
+				rel='noreferrer'
+				title={t(
+					'RaiTEX is a modified version of TeXlyre, licensed under AGPL-3.0',
+				)}
+			>
+				{t('Based on TeXlyre · AGPL-3.0')}
+			</a>
 		</span>
 	);
 

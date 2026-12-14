@@ -907,7 +907,7 @@ const ForgejoBackupModal: React.FC<ForgejoBackupModalProps> = ({
 								<div>
 									<p>
 										{t(
-											'Forgejo backup stores your TeXlyre data in a Forgejo repository:',
+											'Forgejo backup stores your RaiTEX data in a Forgejo repository:',
 										)}
 									</p>
 									<ul>
@@ -932,7 +932,7 @@ const ForgejoBackupModal: React.FC<ForgejoBackupModalProps> = ({
 										</li>
 										<li>
 											{t(
-												'Your Forgejo token is encrypted and stored securely with your TeXlyre password',
+												'Your Forgejo token is encrypted and stored securely with your RaiTEX password',
 											)}
 										</li>
 										<li>

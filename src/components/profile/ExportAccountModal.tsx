@@ -73,7 +73,7 @@ const ExportAccountModal: React.FC<ExportAccountModalProps> = ({
 				<div className='ui-message' data-tone='info'>
 					<p>
 						{t(
-							'Export your TeXlyre account data including projects, settings, and collaboration history.',
+							'Export your RaiTEX account data including projects, settings, and collaboration history.',
 						)}
 					</p>
 				</div>
@@ -157,7 +157,7 @@ const ExportAccountModal: React.FC<ExportAccountModalProps> = ({
 
 				<div className='export-note ui-message' data-tone='info'>
 					{t(
-						'Exported data can be imported into any TeXlyre installation to restore your complete workspace.',
+						'Exported data can be imported into any RaiTEX installation to restore your complete workspace.',
 					)}
 				</div>
 			</div>

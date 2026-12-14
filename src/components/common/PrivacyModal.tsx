@@ -26,7 +26,7 @@ const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
 			size='medium'
 		>
 			<div className='ui-stack' data-gap='md' data-role='privacy'>
-				<h3>{t('TeXlyre Data Practices')}</h3>
+				<h3>{t('RaiTEX Data Practices')}</h3>
 				<ul>
 					<li>
 						<strong>{t('Local Storage:')}</strong>&nbsp;
@@ -91,7 +91,7 @@ const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
 				<h3>{t('Open Infrastructure')}</h3>
 				<p>
 					<Trans
-						i18nKey='TeXlyre uses open source signaling servers. The source code for the signaling infrastructure is available on <github>GitHub</github>.'
+						i18nKey='RaiTEX uses open source signaling servers. The source code for the signaling infrastructure is available on <github>GitHub</github>.'
 						components={{
 							github: (
 								<TransLink
@@ -241,7 +241,7 @@ const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
 
 				<p>
 					<Trans
-						i18nKey='TeXlyre is hosted on <githubPages>GitHub Pages</githubPages> and uses <cloudflareWorkers>Cloudflare Workers</cloudflareWorkers> for signaling and download servers. These services may set their own cookies for security and performance purposes.'
+						i18nKey='RaiTEX is hosted on <githubPages>GitHub Pages</githubPages> and uses <cloudflareWorkers>Cloudflare Workers</cloudflareWorkers> for signaling and download servers. These services may set their own cookies for security and performance purposes.'
 						components={{
 							githubPages: (
 								<TransLink
@@ -262,7 +262,7 @@ const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
 				</p>
 
 				<p>
-					<strong>{t("TeXlyre itself doesn't use any cookies")}</strong>&nbsp;
+					<strong>{t("RaiTEX itself doesn't use any cookies")}</strong>&nbsp;
 					{t(
 						'- we only use local browser storage to save your projects on your device.',
 					)}

@@ -535,7 +535,7 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 		}
 		if (!isLatexMainFile(target)) {
 			respond(
-				`${target} is not a LaTeX main file (.tex). This is a LaTeX project; if the document is Typst, ask the user to change the project type in TeXlyre (pencil icon next to the project name).`,
+				`${target} is not a LaTeX main file (.tex). This is a LaTeX project; if the document is Typst, ask the user to change the project type in RaiTEX (pencil icon next to the project name).`,
 			);
 			return;
 		}

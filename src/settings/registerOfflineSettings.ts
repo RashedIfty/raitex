@@ -53,7 +53,7 @@ export function useRegisterOfflineSettings() {
 			type: 'checkbox',
 			label: t('Air-gap collaboration and remote preview content'),
 			description: t(
-				'Air-gap collaboration and preview-only external content by treating them as offline. Repository connections, backups, and TeXlyre CDN resources can still be used. External media references in SVG output, such as videos or audio, will be removed.',
+				'Air-gap collaboration and preview-only external content by treating them as offline. Repository connections, backups, and RaiTEX CDN resources can still be used. External media references in SVG output, such as videos or audio, will be removed.',
 			),
 			defaultValue: initialAirgapOffline,
 			liveUpdate: false,
