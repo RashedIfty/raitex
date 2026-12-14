@@ -51,8 +51,8 @@ const config: RaitexConfig = {
         display: 'standalone',
         // All of these are OPTIONAL; if omitted, the script will fall back
         // to title & tagline.
-        // name: 'TeXlyre',
-        // shortName: 'TeXlyre',
+        name: 'RaiTEX',
+        shortName: 'RaiTEX',
         // description: 'A local-first LaTeX & Typst collaborative web editor',
     },
 
@@ -69,9 +69,9 @@ const config: RaitexConfig = {
 
     // Overwrite priority is default < local < mobile for corresponding configs
     userdata: {
-        version: '1.3.6',
+        version: '1.3.7',
         forceUpdate: {
-            settings: ['sidebarHeaderOverflow', 'statusPageUrl', 'statusJsonUrl', 'themePlugin', 'fileSyncNotifications'],
+            settings: ['sidebarHeaderOverflow', 'statusPageUrl', 'statusJsonUrl', 'themePlugin', 'fileSyncNotifications', 'latexEngine'],
             properties: [],
         },
         default: {
@@ -108,7 +108,7 @@ const config: RaitexConfig = {
                 imageViewerAutoCenter: true,
                 imageViewerEnableFilters: true,
                 imageViewerQuality: 'high',
-                latexEngine: 'pdftex',
+                latexEngine: 'busytex-pdftex',
                 latexDefaultFormat: 'pdf',  // 'canvas-pdf'
                 latexStoreCache: true,
                 latexStoreWorkingDirectory: false,

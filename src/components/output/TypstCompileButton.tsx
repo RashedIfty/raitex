@@ -136,7 +136,7 @@ const TypstCompileButton: React.FC<TypstCompileButtonProps> = ({
 		pdfTags: propPdfTags ?? true,
 	};
 	const effectiveAutoCompileOnSave = useSharedSettings
-		? (doc?.projectMetadata?.typstAutoCompileOnSave ?? false)
+		? (doc?.projectMetadata?.typstAutoCompileOnSave ?? true)
 		: false;
 
 	const compileStateRef = useRef({

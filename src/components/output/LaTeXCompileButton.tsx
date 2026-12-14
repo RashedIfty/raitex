@@ -18,10 +18,17 @@ import type { FileNode } from '../../types/files';
 import type { LaTeXOutputFormat, LaTeXEngine } from '../../types/latex';
 import {
 	getFilenameFromPath,
+	getParentPath,
 	isLatexFile,
 	isLatexMainFile,
 	isTemporaryFile,
+	joinPaths,
 } from '../../utils/fileUtils';
+import {
+	detectEngineNeed,
+	findIncludedTexFiles,
+	resolveEngineForNeed,
+} from '../../utils/latexEngineDetection';
 import { filePathCacheService } from '../../services/FilePathCacheService';
 import { fileStoreService } from '../../services/FileStoreService';
 import { latexService } from '../../services/LaTeXService';
@@ -66,6 +73,50 @@ const BUSYTEX_ENGINES: Array<{ label: string; value: LaTeXEngine }> = [
 	{ label: 'XeTeX (BusyTeX)', value: 'busytex-xetex' },
 	{ label: 'LuaTeX (BusyTeX)', value: 'busytex-luatex' },
 ];
+
+const readProjectText = async (path: string): Promise<string> => {
+	const file = await fileStoreService.getFileByPath(path);
+	const content = file?.content;
+	if (!content) return '';
+	return typeof content === 'string'
+		? content
+		: new TextDecoder().decode(content);
+};
+
+/**
+ * The engine to compile with: the project's own choice when it has one,
+ * otherwise the default, upgraded to XeTeX or LuaTeX when the main file
+ * (or a file it directly inputs) needs one.
+ */
+const pickEngineForDocument = async (
+	mainFile: string,
+	explicitEngine: LaTeXEngine | undefined,
+	settingEngine: LaTeXEngine,
+): Promise<LaTeXEngine> => {
+	if (explicitEngine) return explicitEngine;
+	try {
+		const main = await readProjectText(mainFile);
+		let need = detectEngineNeed(main);
+		const dir = getParentPath(mainFile) || '/';
+		for (const rel of findIncludedTexFiles(main).slice(0, 20)) {
+			if (need) break;
+			const clean = rel.replace(/^\.\//, '');
+			need = detectEngineNeed(
+				await readProjectText(
+					clean.startsWith('/') ? clean : joinPaths(dir, clean),
+				),
+			);
+		}
+		const engine = resolveEngineForNeed(settingEngine, need);
+		if (engine !== settingEngine) {
+			moduleLog.info(`Using ${engine} because ${mainFile} needs ${need}`);
+		}
+		return engine;
+	} catch (error) {
+		moduleLog.warn('Engine detection failed; using the default engine:', error);
+		return settingEngine;
+	}
+};
 
 const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 	dropdownKey,
@@ -156,21 +207,26 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 	const effectiveFormat = projectFormat || propFormat || settingFormat;
 	const effectiveBundle = propBundle || settingBundle;
 	const effectiveAutoCompileOnSave = useSharedSettings
-		? (doc?.projectMetadata?.latexAutoCompileOnSave ?? false)
+		? (doc?.projectMetadata?.latexAutoCompileOnSave ?? true)
 		: false;
 
 	const isBusyTeX = effectiveEngine.startsWith('busytex-');
+	const explicitEngine = projectEngine || propEngine;
 
 	const compileStateRef = useRef({
 		mainFile: effectiveMainFile,
 		format: effectiveFormat,
 		engine: effectiveEngine,
+		explicitEngine,
+		settingEngine,
 		isCompiling,
 	});
 	compileStateRef.current = {
 		mainFile: effectiveMainFile,
 		format: effectiveFormat,
 		engine: effectiveEngine,
+		explicitEngine,
+		settingEngine,
 		isCompiling,
 	};
 
@@ -333,8 +389,13 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 				onExpandLatexOutput();
 			}
 
-			if (state.engine !== latexService.getCurrentEngineType()) {
-				await latexService.setEngine(state.engine);
+			const engine = await pickEngineForDocument(
+				state.mainFile,
+				state.explicitEngine,
+				state.settingEngine,
+			);
+			if (engine !== latexService.getCurrentEngineType()) {
+				await latexService.setEngine(engine);
 			}
 
 			await compileDocument(state.mainFile, state.format);
@@ -502,8 +563,13 @@ const LaTeXCompileButton: React.FC<LaTeXCompileButtonProps> = ({
 			}
 		}
 
-		if (effectiveEngine !== latexService.getCurrentEngineType()) {
-			await latexService.setEngine(effectiveEngine);
+		const engine = await pickEngineForDocument(
+			mainFile,
+			explicitEngine,
+			settingEngine,
+		);
+		if (engine !== latexService.getCurrentEngineType()) {
+			await latexService.setEngine(engine);
 		}
 
 		if (clean) {
