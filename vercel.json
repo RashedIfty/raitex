@@ -3,5 +3,8 @@
 	"redirects": [
 		{ "source": "/", "destination": "/texlyre/", "permanent": false }
 	],
-	"rewrites": [{ "source": "/texlyre/:path*", "destination": "/:path*" }]
+	"rewrites": [
+		{ "source": "/texlyre/", "destination": "/index.html" },
+		{ "source": "/texlyre/:path+", "destination": "/:path+" }
+	]
 }

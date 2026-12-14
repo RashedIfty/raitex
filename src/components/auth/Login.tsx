@@ -3,7 +3,6 @@ import type React from 'react';
 import { useState } from 'react';
 
 import { t } from '@/i18n';
-import { createNamedLogger } from '@/logging';
 import { useAuth } from '../../hooks/useAuth';
 import { useChelys } from '../../hooks/useChelys';
 import {
@@ -11,26 +10,20 @@ import {
 	getTempPrf,
 	clearTempPrf,
 } from '../../utils/chelysWebauthn';
-import GuestConsentModal from './GuestConsentModal';
-import PrivacyModal from '../common/PrivacyModal';
 import { PasskeyIcon } from '../common/Icons';
 
-const moduleLog = createNamedLogger('Login');
-
 interface LoginProps {
-	startAsGuest: boolean;
 	onLoginSuccess: () => void;
 	onSwitchToRegister: () => void;
 	onSwitchToImport: () => void;
 }
 
 const Login: React.FC<LoginProps> = ({
-	startAsGuest,
 	onLoginSuccess,
 	onSwitchToRegister,
 	onSwitchToImport,
 }) => {
-	const { login, createGuestAccount } = useAuth();
+	const { login } = useAuth();
 	const {
 		chelysLogin,
 		confirmChelysRegister,
@@ -43,8 +36,6 @@ const Login: React.FC<LoginProps> = ({
 	const [password, setPassword] = useState('');
 	const [error, setError] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
-	const [showGuestModal, setShowGuestModal] = useState(startAsGuest);
-	const [showPrivacy, setShowPrivacy] = useState(false);
 	const [confirmCreate, setConfirmCreate] = useState(false);
 
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -134,204 +125,135 @@ const Login: React.FC<LoginProps> = ({
 		}
 	};
 
-	const handleShowPrivacy = () => {
-		setShowPrivacy(true);
-	};
-
-	const handleClosePrivacy = () => {
-		setShowPrivacy(false);
-	};
-
-	const handleGuestSession = async () => {
-		setError(null);
-		setIsLoading(true);
-
-		try {
-			moduleLog.info('Starting guest session creation...');
-			const guestUser = await createGuestAccount();
-			moduleLog.info('Guest session created successfully:', guestUser.id);
-			setShowGuestModal(false);
-			onLoginSuccess();
-		} catch (error) {
-			moduleLog.error('Guest session creation failed:', error);
-			setError(
-				error instanceof Error
-					? error.message
-					: t('Failed to create guest session'),
-			);
-		} finally {
-			setIsLoading(false);
-		}
-	};
-
 	return (
-		<>
-			<div className='auth-form-container' hidden={showGuestModal && getTempPrf() === null}>
-				<h2>{t('Log in')}</h2>
+		<div className='auth-form-container'>
+			<h2>{t('Log in')}</h2>
 
-				{error && (
-					<div className='ui-message' data-tone='error'>
-						{error}
-					</div>
-				)}
+			{error && (
+				<div className='ui-message' data-tone='error'>
+					{error}
+				</div>
+			)}
 
-				<form onSubmit={handleSubmit} className='ui-stack'>
-					<div className='ui-field' data-spacing='section'>
-						<label htmlFor='username'>{t('Username')}</label>
-						<input
-							type='text'
-							id='username'
-							value={username}
-							onChange={(e) => {
-								setUsername(e.target.value);
-								setConfirmCreate(false);
-							}}
-							disabled={isLoading}
-							autoComplete='username'
-						/>
-					</div>
-
-					<div className='ui-field' data-spacing='section'>
-						<label htmlFor='password'>{t('Password')}</label>
-						<input
-							type='password'
-							id='password'
-							value={password}
-							onChange={(e) => setPassword(e.target.value)}
-							disabled={isLoading}
-							autoComplete='current-password'
-						/>
-					</div>
-
-					<button
-						type='submit'
-						className='button primary'
-						data-state={isLoading ? 'loading' : undefined}
+			<form onSubmit={handleSubmit} className='ui-stack'>
+				<div className='ui-field' data-spacing='section'>
+					<label htmlFor='username'>{t('Username')}</label>
+					<input
+						type='text'
+						id='username'
+						value={username}
+						onChange={(e) => {
+							setUsername(e.target.value);
+							setConfirmCreate(false);
+						}}
 						disabled={isLoading}
-						hidden={getTempPrf() !== null}
+						autoComplete='username'
+					/>
+				</div>
+
+				<div className='ui-field' data-spacing='section'>
+					<label htmlFor='password'>{t('Password')}</label>
+					<input
+						type='password'
+						id='password'
+						value={password}
+						onChange={(e) => setPassword(e.target.value)}
+						disabled={isLoading}
+						autoComplete='current-password'
+					/>
+				</div>
+
+				<button
+					type='submit'
+					className='button primary'
+					data-state={isLoading ? 'loading' : undefined}
+					disabled={isLoading}
+					hidden={getTempPrf() !== null}
+				>
+					{isLoading ? t('Logging in...') : t('Log in')}
+				</button>
+
+				{!confirmCreate ? (
+					<button
+						type='button'
+						className='button'
+						data-tone='accent'
+						data-state={isLoading ? 'loading' : undefined}
+						onClick={handleChelysSubmit}
+						disabled={isLoading}
 					>
-						{isLoading ? t('Logging in...') : t('Log in')}
+						<span>{t('Log in to Chelys')}</span>
+						<span className='ui-badge' data-variant='label' data-tone='accent'>
+							{getTempPrf() ? (
+								<>{t('Temporary')} </>
+							) : (
+								<>
+									<PasskeyIcon size={24} />
+									{t('Passkey')}
+								</>
+							)}
+						</span>
 					</button>
-
-					{!confirmCreate ? (
-						<button
-							type='button'
-							className='button'
-							data-tone='accent'
-							data-state={isLoading ? 'loading' : undefined}
-							onClick={handleChelysSubmit}
-							disabled={isLoading}
+				) : (
+					<div className='chelys-confirm'>
+						<p>
+							{t(
+								'No "{username}" account in this browser yet. Check the spelling, or create it here.',
+								{ username },
+							)}
+						</p>
+						<div
+							className='ui-actions'
+							data-variant='modal'
+							data-align='end'
+							data-cross='stretch'
 						>
-							<span>{t('Log in to Chelys')}</span>
-							<span
-								className='ui-badge'
-								data-variant='label'
-								data-tone='accent'
-							>
-								{getTempPrf() ? (
-									<>{t('Temporary')} </>
-								) : (
-									<>
-										<PasskeyIcon size={24} />
-										{t('Passkey')}
-									</>
-								)}
-							</span>
-						</button>
-					) : (
-						<div className='chelys-confirm'>
-							<p>
-								{t(
-									'No "{username}" account in this browser yet. Check the spelling, or create it here.',
-									{ username },
-								)}
-							</p>
-							<div
-								className='ui-actions'
-								data-variant='modal'
-								data-align='end'
-								data-cross='stretch'
-							>
-								<button
-									type='button'
-									className='button secondary'
-									onClick={() => setConfirmCreate(false)}
-									disabled={isLoading}
-								>
-									{t('Back')}
-								</button>
-								<button
-									type='button'
-									className='button primary'
-									onClick={handleConfirmCreate}
-									disabled={isLoading}
-								>
-									{t('Create account')}
-								</button>
-							</div>
-						</div>
-					)}
-				</form>
-				{!getTempPrf() && (
-					<>
-						<div className='guest-section'>
-							<div className='guest-divider'>
-								<span>{t('or')}</span>
-							</div>
 							<button
 								type='button'
-								className='button'
-								data-width='full'
-								onClick={() => setShowGuestModal(true)}
+								className='button secondary'
+								onClick={() => setConfirmCreate(false)}
 								disabled={isLoading}
 							>
-								{t('Try as Guest')}
+								{t('Back')}
 							</button>
-						</div>
-
-						<div className='ui-actions' data-align='center' data-wrap='true'>
-							<span>{t("Don't have an account?")}</span>
 							<button
 								type='button'
-								className='button'
-								data-variant='text'
-								onClick={onSwitchToRegister}
+								className='button primary'
+								onClick={handleConfirmCreate}
 								disabled={isLoading}
 							>
-								{t('Sign up')}
-							</button>
-							<span className='auth-separator'>{t('or')}</span>
-							<button
-								type='button'
-								className='button'
-								data-variant='text'
-								data-role='auth-import-account'
-								onClick={onSwitchToImport}
-								disabled={isLoading}
-							>
-								{t('Import Account')}
+								{t('Create account')}
 							</button>
 						</div>
-					</>
+					</div>
 				)}
-			</div>
-
-			<GuestConsentModal
-				isOpen={showGuestModal && getTempPrf() === null}
-				isStarting={isLoading}
-				error={error}
-				onClose={() => setShowGuestModal(false)}
-				onStartGuestSession={handleGuestSession}
-				onSwitchToRegister={() => {
-					setShowGuestModal(false);
-					onSwitchToRegister();
-				}}
-				onShowPrivacy={handleShowPrivacy}
-				isPrivacyOpen={showPrivacy}
-			/>
-
-			<PrivacyModal isOpen={showPrivacy} onClose={handleClosePrivacy} />
-		</>
+			</form>
+			{!getTempPrf() && (
+				<div className='ui-actions' data-align='center' data-wrap='true'>
+					<span>{t("Don't have an account?")}</span>
+					<button
+						type='button'
+						className='button'
+						data-variant='text'
+						onClick={onSwitchToRegister}
+						disabled={isLoading}
+					>
+						{t('Sign up')}
+					</button>
+					<span className='auth-separator'>{t('or')}</span>
+					<button
+						type='button'
+						className='button'
+						data-variant='text'
+						data-role='auth-import-account'
+						onClick={onSwitchToImport}
+						disabled={isLoading}
+					>
+						{t('Import Account')}
+					</button>
+				</div>
+			)}
+		</div>
 	);
 };
 
