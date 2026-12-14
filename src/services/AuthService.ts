@@ -429,7 +429,20 @@ class AuthService {
 		return user;
 	}
 
-	async loginWithPresetAccount(): Promise<User | null> {
+	private presetLoginInFlight: Promise<User | null> | null = null;
+
+	// Concurrent callers (e.g. React StrictMode running effects twice) share
+	// one attempt, so the preset account is never registered twice.
+	loginWithPresetAccount(): Promise<User | null> {
+		if (!this.presetLoginInFlight) {
+			this.presetLoginInFlight = this.attemptPresetLogin().finally(() => {
+				this.presetLoginInFlight = null;
+			});
+		}
+		return this.presetLoginInFlight;
+	}
+
+	private async attemptPresetLogin(): Promise<User | null> {
 		const { username, email, password } = PRESET_ACCOUNT;
 		try {
 			return await this.login(username, password);
