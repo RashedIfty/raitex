@@ -3,6 +3,7 @@
 	"redirects": [
 		{ "source": "/", "destination": "/raitex/", "permanent": false },
 		{ "source": "/texlyre", "destination": "/raitex/", "permanent": true },
+		{ "source": "/texlyre/", "destination": "/raitex/", "permanent": true },
 		{ "source": "/texlyre/:path*", "destination": "/raitex/:path*", "permanent": true }
 	],
 	"rewrites": [
