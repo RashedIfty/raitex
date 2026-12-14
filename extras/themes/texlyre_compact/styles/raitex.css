@@ -1,0 +1,712 @@
+/*
+ * RaiTEX design layer for the default theme: "floating cards".
+ * The page is a deep canvas; the sidebar, editor and output float on it as
+ * rounded cards. Pill controls, one blue accent taken from the R logo,
+ * soft motion everywhere (off under prefers-reduced-motion).
+ * Only presentation lives here; component markup is untouched.
+ */
+
+/* ======================================================================
+   Tokens
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] {
+	--rx-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+	--rx-fast: 150ms;
+	--rx-normal: 240ms;
+	--rx-gap: 10px;
+	--rx-card-radius: 16px;
+	--rx-pill: 999px;
+	--rx-gradient: linear-gradient(135deg, #1ab3e6 0%, #2563eb 100%);
+
+	--compact-header-height: 56px;
+	--compact-footer-height: 34px;
+	--compact-control-height: 34px;
+	--compact-action-size: 32px;
+	--compact-action-icon-size: 17px;
+	--compact-action-small-size: 28px;
+	--compact-action-small-icon-size: 15px;
+	--compact-tab-height: 40px;
+	--compact-panel-header-height: 42px;
+	--compact-radius: 10px;
+	--compact-radius-lg: 18px;
+	--compact-gap: 8px;
+	--compact-padding: 12px;
+	--compact-font-size: 14px;
+	--compact-font-small: 13px;
+	--compact-font-title: 15px;
+	--compact-font-heading: 19px;
+
+	--font-size-micro: 13px;
+	--pico-form-element-spacing-vertical: 7px;
+	--pico-form-element-spacing-horizontal: 14px;
+
+	--ui-field-control-font-size: 14px;
+	--ui-field-control-padding: 0 14px;
+	--ui-field-control-radius: 12px;
+	--ui-field-gap: 7px;
+	--ui-field-label-font-size: 13px;
+	--ui-field-label-line-height: 1.5;
+	--ui-action-control-font-size: 13px;
+	--ui-action-control-padding: 0 14px;
+	--ui-action-control-radius: var(--rx-pill);
+	--ui-button-font-size: 13.5px;
+	--ui-button-padding: 0 16px;
+	--ui-button-radius: var(--rx-pill);
+	--ui-icon-button-radius: var(--rx-pill);
+	--ui-text-button-font-size: 13px;
+	--ui-menu-label-font-size: 13px;
+	--ui-menu-value-font-size: 13px;
+	--ui-menu-control-title-letter-spacing: 0;
+	--ui-empty-state-font-size: 14px;
+	--ui-tooltip-font-size: 12px;
+	--ui-modal-actions-gap: 10px;
+	--ui-modal-actions-margin-top: 22px;
+	--ui-panel-header-padding: 0 14px;
+	--ui-panel-header-gap: 8px;
+	--ui-resize-handle-hit-size: 12px;
+	--ui-resize-handle-line-size: 3px;
+	--ui-scrollbar-size: 8px;
+	--ui-outline-letter-spacing: 0;
+
+	--transition-fast: var(--rx-fast);
+	--transition-normal: var(--rx-normal);
+	--texlyre-transition-fast: var(--rx-fast) var(--rx-ease);
+	--texlyre-transition-normal: var(--rx-normal) var(--rx-ease);
+
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* Fallbacks so every other colour variant (Monokai, Nord, ...) still gets
+   solid cards built from its own palette. */
+:root[data-layout="texlyre-compact"] {
+	--rx-canvas: var(--pico-background-color);
+	--rx-card: var(--sidebar-background, var(--pico-card-background-color));
+	--rx-raised: var(
+		--accent-background,
+		var(--pico-card-sectioning-background-color)
+	);
+	--rx-line: var(--accent-border, var(--pico-muted-border-color));
+	--rx-hover: color-mix(
+		in srgb,
+		var(--text-color, currentColor) 9%,
+		transparent
+	);
+	--rx-muted: var(--pico-muted-color);
+	--rx-shadow-card: 0 12px 32px -20px rgb(0 0 0 / 0.5);
+	--rx-shadow-pop:
+		0 24px 60px -14px rgb(0 0 0 / 0.5), 0 2px 10px rgb(0 0 0 / 0.2);
+	--rx-glow: 0 8px 22px -8px rgb(37 99 235 / 0.7);
+}
+
+/* Night: deep ink canvas, slate cards. The default dark variants
+   (Dark, and Tomorrow Night Blue used by the dark-mode toggle) share it. */
+:root[data-layout="texlyre-compact"][data-theme-plugin="texlyre"]:is(
+	[data-theme="dark"],
+	[data-theme="tomorrow_night_blue"]
+) {
+	--rx-canvas: #0b0f19;
+	--rx-card: #121826;
+	--rx-raised: #19212f;
+	--rx-line: rgb(148 163 184 / 0.12);
+	--rx-hover: rgb(148 163 184 / 0.1);
+	--rx-muted: #8a94a7;
+	--rx-shadow-card:
+		0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.7);
+	--rx-shadow-pop:
+		0 24px 60px -12px rgb(0 0 0 / 0.65), 0 2px 10px rgb(0 0 0 / 0.3);
+	--rx-glow: 0 8px 22px -8px rgb(37 99 235 / 0.75);
+
+	--editor-background: var(--rx-card);
+	--sidebar-background: var(--rx-card);
+	--accent-background: var(--rx-raised);
+	--accent-border: var(--rx-line);
+	--sidebar-border: var(--rx-line);
+	--editor-text: #e5e9f0;
+
+	--pico-card-background-color: var(--rx-card);
+	--pico-card-sectioning-background-color: var(--rx-raised);
+	--pico-form-element-background-color: var(--rx-raised);
+	--pico-form-element-active-background-color: #1d2637;
+	--pico-form-element-border-color: rgb(148 163 184 / 0.16);
+	--pico-muted-color: var(--rx-muted);
+	--pico-muted-border-color: var(--rx-line);
+	--ui-modal-overlay-background: rgb(3 6 12 / 0.6);
+}
+
+/* Day: soft grey canvas, white cards (Light, and Atom Light used by the
+   light-mode toggle). */
+:root[data-layout="texlyre-compact"][data-theme-plugin="texlyre"]:is(
+	[data-theme="light"],
+	[data-theme="atom_light"]
+) {
+	--rx-canvas: #eef1f6;
+	--rx-card: #ffffff;
+	--rx-raised: #f4f6fa;
+	--rx-line: rgb(15 23 42 / 0.08);
+	--rx-hover: rgb(15 23 42 / 0.05);
+	--rx-muted: #5b6475;
+	--rx-shadow-card:
+		0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -20px rgb(15 23 42 / 0.25);
+	--rx-shadow-pop:
+		0 24px 60px -16px rgb(15 23 42 / 0.28), 0 2px 10px rgb(15 23 42 / 0.08);
+	--rx-glow: 0 8px 22px -10px rgb(37 99 235 / 0.6);
+
+	--editor-background: var(--rx-card);
+	--sidebar-background: var(--rx-card);
+	--accent-background: var(--rx-raised);
+	--accent-border: var(--rx-line);
+	--sidebar-border: var(--rx-line);
+	--editor-text: #111827;
+
+	--pico-card-background-color: var(--rx-card);
+	--pico-card-sectioning-background-color: var(--rx-raised);
+	--pico-form-element-background-color: #ffffff;
+	--pico-form-element-active-background-color: #ffffff;
+	--pico-form-element-border-color: rgb(15 23 42 / 0.13);
+	--pico-muted-color: var(--rx-muted);
+	--pico-muted-border-color: var(--rx-line);
+	--ui-modal-overlay-background: rgb(15 23 42 / 0.3);
+}
+
+/* ======================================================================
+   Structure: canvas, floating top bar, cards
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] :is(body, .app-container) {
+	background: var(--rx-canvas, var(--pico-background-color));
+}
+
+:root[data-layout="texlyre-compact"] .app-container > header {
+	background: transparent;
+	border-bottom: 0;
+	box-shadow: none;
+	padding-inline: 14px;
+}
+
+:root[data-layout="texlyre-compact"] .app-container > header h1 {
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+:root[data-layout="texlyre-compact"] .main-content {
+	gap: var(--rx-gap);
+	padding: 0 var(--rx-gap) 0;
+	background: transparent;
+}
+
+:root[data-layout="texlyre-compact"] .app-container > footer {
+	background: transparent;
+	border-top: 0;
+}
+
+/* The cards */
+:root[data-layout="texlyre-compact"] .main-content > .sidebar-container,
+:root[data-layout="texlyre-compact"] .main-content > .editor-container,
+:root[data-layout="texlyre-compact"]
+	.editor-container-outer
+	> .editor-container,
+:root[data-layout="texlyre-compact"]
+	.editor-container-outer
+	> [class*="-output-container"] {
+	background: var(--rx-card);
+	border: 1px solid var(--rx-line);
+	border-radius: var(--rx-card-radius);
+	box-shadow: var(--rx-shadow-card);
+	overflow: hidden;
+}
+
+/* The editor column holds two cards side by side */
+:root[data-layout="texlyre-compact"] .editor-container-outer {
+	gap: var(--rx-gap);
+	background: transparent;
+	border: 0;
+}
+
+/* Panels inside cards blend into them */
+:root[data-layout="texlyre-compact"]
+	.main-content
+	:is(
+		.panel-content,
+		.ui-panel[data-role="project-list"],
+		.git-editor-surface,
+		.ui-viewer
+	) {
+	background: transparent;
+	border-color: var(--rx-line);
+}
+
+:root[data-layout="texlyre-compact"] .main-content .resizable-panel {
+	border-color: var(--rx-line);
+}
+
+/* Resize handles: invisible until hovered, then a soft accent line */
+:root[data-layout="texlyre-compact"] [class*="resize-handle"] {
+	opacity: 0;
+	transition: opacity var(--rx-normal) var(--rx-ease);
+}
+
+:root[data-layout="texlyre-compact"] [class*="resize-handle"]:hover,
+:root[data-layout="texlyre-compact"] [class*="resize-handle"]:active {
+	opacity: 1;
+}
+
+/* Panel headers: no hard rules, generous padding */
+:root[data-layout="texlyre-compact"] .main-content .ui-panel-header {
+	border-bottom-color: var(--rx-line);
+}
+
+/* ======================================================================
+   Sidebar view switcher: a pill segmented control
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] .ui-tab-list[data-role="explorer-view"] {
+	margin: 10px 10px 4px;
+	padding: 3px;
+	gap: 2px;
+	background: var(--rx-raised);
+	border: 0;
+	border-radius: var(--rx-pill);
+	height: auto;
+}
+
+:root[data-layout="texlyre-compact"]
+	.ui-tab-list[data-role="explorer-view"]
+	> .ui-tab {
+	border: 0;
+	border-radius: var(--rx-pill);
+	color: var(--rx-muted);
+	background: transparent;
+}
+
+:root[data-layout="texlyre-compact"]
+	.ui-tab-list[data-role="explorer-view"]
+	> .ui-tab:is(.active, [aria-selected="true"], [data-active="true"]) {
+	background: var(--rx-card);
+	color: var(--pico-primary);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+}
+
+/* ======================================================================
+   Editor tabs: soft pills along the top of the editor card
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] .editor-tabs {
+	gap: 4px;
+	padding: 6px 8px 0;
+	background: transparent;
+	border-bottom: 1px solid var(--rx-line);
+}
+
+:root[data-layout="texlyre-compact"] .editor-tab {
+	border: 0;
+	border-radius: 10px 10px 0 0;
+	background: transparent;
+	color: var(--rx-muted);
+}
+
+:root[data-layout="texlyre-compact"] .editor-tab:hover {
+	background: var(--rx-hover);
+	color: var(--text-color);
+}
+
+:root[data-layout="texlyre-compact"] .editor-tab.active {
+	background: var(--rx-raised);
+	color: var(--text-color);
+	box-shadow: inset 0 -2px 0 var(--pico-primary);
+}
+
+/* Code area follows the card colour; gutter is quiet */
+:root[data-layout="texlyre-compact"] .cm-editor .cm-gutters {
+	background: transparent;
+	border-right: 1px solid var(--rx-line);
+	color: var(--rx-muted);
+}
+
+/* Toolbars: grouped controls sit on a raised strip */
+:root[data-layout="texlyre-compact"] .ui-toolbar[data-role="plugin"],
+:root[data-layout="texlyre-compact"] .ui-panel-header[data-role="plugin"] {
+	background: transparent;
+}
+
+:root[data-layout="texlyre-compact"]
+	.ui-button-group[data-role="plugin-control"] {
+	background: var(--rx-raised);
+	border-color: transparent;
+	border-radius: 12px;
+}
+
+/* ======================================================================
+   Buttons
+   ====================================================================== */
+:root[data-layout="texlyre-compact"]
+:where(
+	button,
+	.button,
+	[role="button"],
+	[role="tab"],
+	a,
+	input,
+	select,
+	textarea,
+	.ui-icon-button,
+	.ui-menu-item,
+	.editor-tab,
+	.ui-card
+) {
+	transition:
+		background-color var(--rx-fast) var(--rx-ease),
+		color var(--rx-fast) var(--rx-ease),
+		border-color var(--rx-fast) var(--rx-ease),
+		box-shadow var(--rx-normal) var(--rx-ease),
+		opacity var(--rx-fast) var(--rx-ease),
+		transform var(--rx-fast) var(--rx-ease);
+}
+
+:root[data-layout="texlyre-compact"]
+	:where(button, .button, .ui-icon-button, [role="tab"]):active:not(:disabled) {
+	transform: scale(0.96);
+}
+
+:root[data-layout="texlyre-compact"]
+	:where(.ui-icon-button, .ui-menu-item):hover:not(:disabled) {
+	background-color: var(--rx-hover);
+}
+
+/* Primary actions wear the logo gradient */
+:root[data-layout="texlyre-compact"] .button.primary {
+	background: var(--rx-gradient);
+	border-color: transparent;
+	color: #fff;
+	box-shadow: var(--rx-glow);
+}
+
+:root[data-layout="texlyre-compact"] .button.primary:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 12px 26px -8px rgb(37 99 235 / 0.85);
+}
+
+:root[data-layout="texlyre-compact"] .header-compile-button :is(button, svg) {
+	color: #fff;
+}
+
+/* Quiet secondary buttons in the top bar */
+:root[data-layout="texlyre-compact"]
+	.app-container
+	> header
+	:is(.button, .ui-split-main, .ui-icon-button):not(.primary) {
+	border-color: transparent;
+}
+
+:root[data-layout="texlyre-compact"] .app-container > header .ui-button-group {
+	background: var(--rx-card);
+	border: 1px solid var(--rx-line);
+	border-radius: var(--rx-pill);
+}
+
+:root[data-layout="texlyre-compact"]
+	.app-container
+	> header
+	.user-dropdown-button {
+	background: var(--rx-card);
+	border: 1px solid var(--rx-line);
+	border-radius: var(--rx-pill);
+	padding-inline: 12px 14px;
+}
+
+/* Language button: anchor its menu under it */
+:root[data-layout="texlyre-compact"]
+	.app-container
+	> header
+	.language-toggle-container {
+	position: relative;
+	z-index: var(--z-dropdown);
+}
+
+/* Focus ring for keyboard users only */
+:root[data-layout="texlyre-compact"]
+:where(
+	button,
+	.button,
+	a,
+	[role="tab"],
+	.ui-icon-button,
+	.ui-menu-item
+):focus-visible {
+	outline: 2px solid var(--pico-primary);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* ======================================================================
+   Fields
+   ====================================================================== */
+:root[data-layout="texlyre-compact"]
+:where(
+	input:not([type="checkbox"], [type="radio"], [type="range"]),
+	select,
+	textarea
+) {
+	border-radius: 12px;
+}
+
+:root[data-layout="texlyre-compact"]
+	:where(
+		input:not([type="checkbox"], [type="radio"], [type="range"]),
+		select,
+		textarea
+	):focus {
+	border-color: var(--pico-primary);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--pico-primary) 20%, transparent);
+}
+
+/* Stacks with their own gap set the rhythm; drop the extra field margin */
+:root[data-layout="texlyre-compact"]
+	.ui-stack[data-gap]
+	> .ui-field[data-spacing="section"] {
+	margin-bottom: 0;
+}
+
+/* ======================================================================
+   Project list: cards lift on hover
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] .projects-grid {
+	gap: 14px;
+}
+
+:root[data-layout="texlyre-compact"]
+	:is(.projects-grid, .projects-list)
+	.ui-card {
+	background: var(--rx-raised);
+	border: 1px solid var(--rx-line);
+	border-radius: 16px;
+	padding: 16px;
+}
+
+:root[data-layout="texlyre-compact"]
+	:is(.projects-grid, .projects-list)
+	.ui-card:hover {
+	transform: translateY(-2px);
+	border-color: color-mix(in srgb, var(--pico-primary) 40%, var(--rx-line));
+	box-shadow: var(--rx-shadow-pop);
+}
+
+/* ======================================================================
+   Dialogs, menus, toasts
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] .modal-overlay {
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+:root[data-layout="texlyre-compact"] .ui-panel[data-role="modal"] {
+	background: var(--rx-card);
+	border: 1px solid var(--rx-line);
+	border-radius: 20px;
+	box-shadow: var(--rx-shadow-pop);
+	overflow: hidden;
+	animation: rx-rise var(--rx-normal) var(--rx-ease) both;
+}
+
+:root[data-layout="texlyre-compact"] .ui-panel-header[data-role="modal"] {
+	min-height: 58px;
+	padding-inline: 22px 14px;
+	border-bottom: 1px solid var(--rx-line);
+	background: transparent;
+}
+
+:root[data-layout="texlyre-compact"]
+	.ui-panel-header[data-role="modal"]
+	.ui-panel-title {
+	font-size: 17px;
+	font-weight: 650;
+}
+
+:root[data-layout="texlyre-compact"] .ui-panel-content[data-role="modal"] {
+	padding: 22px;
+}
+
+:root[data-layout="texlyre-compact"]
+	:where(
+		.ui-menu-content,
+		.ui-menu[data-layout],
+		.popover,
+		.user-dropdown-menu,
+		.language-dropdown-menu
+	) {
+	background: var(--rx-card);
+	border: 1px solid var(--rx-line);
+	border-radius: 14px;
+	box-shadow: var(--rx-shadow-pop);
+	animation: rx-pop var(--rx-fast) var(--rx-ease) both;
+}
+
+:root[data-layout="texlyre-compact"] .ui-menu-item {
+	border-radius: 8px;
+}
+
+:root[data-layout="texlyre-compact"]
+	.ui-menu-item:is([data-active="true"], [aria-selected="true"]) {
+	background: color-mix(in srgb, var(--pico-primary) 16%, transparent);
+	color: var(--pico-primary);
+}
+
+:root[data-layout="texlyre-compact"] .toast {
+	border-radius: 14px;
+	box-shadow: var(--rx-shadow-pop);
+	animation: rx-rise var(--rx-normal) var(--rx-ease) both;
+}
+
+/* ======================================================================
+   Headings: sentence case, no tracking
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] .ui-menu-title,
+:root[data-layout="texlyre-compact"] .outline-header-title,
+:root[data-layout="texlyre-compact"]
+	.ui-section-header.ui-explorer-heading
+	> :is(.ui-panel-title, .ui-section-title),
+:root[data-layout="texlyre-compact"]
+	.ui-panel-header[data-role="explorer"]
+	> :is(.ui-panel-title, .ui-section-title) {
+	text-transform: none;
+	letter-spacing: 0;
+	font-weight: 650;
+}
+
+/* ======================================================================
+   Login screen: the card floats on a soft blue glow
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] .auth-container {
+	background:
+		radial-gradient(
+			60% 50% at 50% 0%,
+			color-mix(in srgb, #2563eb 22%, transparent),
+			transparent 70%
+		),
+		var(--rx-canvas);
+}
+
+:root[data-layout="texlyre-compact"] .auth-form-container .ui-stack {
+	gap: 12px;
+}
+
+:root[data-layout="texlyre-compact"]
+	.auth-form-container
+	.ui-stack
+	> .ui-field[data-spacing="section"] {
+	margin-bottom: 4px;
+}
+
+:root[data-layout="texlyre-compact"] .auth-form-container h2 {
+	font-size: 20px;
+	font-weight: 700;
+}
+
+:root[data-layout="texlyre-compact"] .auth-logo {
+	filter: drop-shadow(0 10px 24px rgb(37 99 235 / 0.45));
+}
+
+:root[data-layout="texlyre-compact"] .auth-box {
+	padding: 32px;
+	background: var(--rx-card);
+	border: 1px solid var(--rx-line);
+	border-radius: 24px;
+	box-shadow: var(--rx-shadow-pop);
+	animation: rx-rise var(--rx-normal) var(--rx-ease) both;
+}
+
+/* ======================================================================
+   Scrollbars
+   ====================================================================== */
+:root[data-layout="texlyre-compact"] * {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--text-color) 20%, transparent)
+		transparent;
+}
+
+:root[data-layout="texlyre-compact"] ::-webkit-scrollbar-thumb {
+	border-radius: var(--rx-pill);
+}
+
+/* ======================================================================
+   Motion
+   ====================================================================== */
+@keyframes rx-rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes rx-pop {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root[data-layout="texlyre-compact"] *,
+	:root[data-layout="texlyre-compact"] *::before,
+	:root[data-layout="texlyre-compact"] *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	:root[data-layout="texlyre-compact"]
+		:where(button, .button, .ui-icon-button, [role="tab"], .ui-card):is(
+			:active,
+			:hover
+		) {
+		transform: none !important;
+	}
+}
+
+/* Focus inside the code editor: a soft inner glow instead of a hard box */
+:root[data-layout="texlyre-compact"]
+	.codemirror-editor-container
+	.cm-editor.cm-focused {
+	outline: none;
+	box-shadow: inset 0 0 0 1px
+		color-mix(in srgb, var(--pico-primary) 35%, transparent);
+}
+
+/* The compile cluster reads as one gradient pill */
+:root[data-layout="texlyre-compact"]
+	.app-container
+	> header
+	.header-compile-button
+	.ui-button-group {
+	background: var(--rx-gradient);
+	border: 0;
+	border-radius: var(--rx-pill);
+	box-shadow: var(--rx-glow);
+	overflow: hidden;
+}
+
+:root[data-layout="texlyre-compact"]
+	.app-container
+	> header
+	.header-compile-button
+	.ui-button-group
+	> * {
+	background: transparent !important;
+	box-shadow: none !important;
+	border-color: rgb(255 255 255 / 0.22) !important;
+	color: #fff;
+}
+
+:root[data-layout="texlyre-compact"]
+	.app-container
+	> header
+	.header-compile-button
+	.ui-button-group
+	> *:hover:not(:disabled) {
+	background: rgb(255 255 255 / 0.14) !important;
+	transform: none;
+}

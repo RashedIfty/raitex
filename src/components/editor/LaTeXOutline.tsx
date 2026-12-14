@@ -123,7 +123,7 @@ const LaTeXOutline: React.FC<LaTeXOutlineProps> = ({
 						onToggle={handleToggleCollapse}
 					/>
 					<span className='outline-header-title ui-panel-title ui-section-title'>
-						{t('OUTLINE')}
+						{t('Outline')}
 					</span>
 					<div
 						className='ui-toolbar-actions ui-section-actions'
@@ -178,7 +178,7 @@ const LaTeXOutline: React.FC<LaTeXOutlineProps> = ({
 					onToggle={handleToggleCollapse}
 				/>
 				<span className='outline-header-title ui-panel-title ui-section-title'>
-					{t('OUTLINE')}
+					{t('Outline')}
 				</span>
 				<span className='ui-badge' data-variant='label'>
 					{sections.length}

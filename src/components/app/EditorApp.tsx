@@ -68,6 +68,7 @@ import UserDropdown from '../profile/UserDropdown';
 import ProjectForm from '../project/ProjectForm';
 import ShareProjectButton from '../project/ShareProjectButton';
 import ShareProjectModal from '../project/ShareProjectModal';
+import LanguageToggleButton from '../settings/LanguageToggleButton';
 import SettingsButton from '../settings/SettingsButton';
 import KeyboardShortcutsModal from '../common/KeyboardShortcutsModal';
 import PrivacyModal from '../common/PrivacyModal';
@@ -881,6 +882,7 @@ const EditorAppView: React.FC<EditorAppProps> = ({
 						className='header-collab-status'
 						docUrl={docUrl}
 					/>
+					<LanguageToggleButton className='header-language-button' />
 					<SettingsButton className='header-settings-button' />
 					<UserDropdown
 						username={user?.username || ''}

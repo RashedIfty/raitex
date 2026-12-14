@@ -41,6 +41,7 @@ import ProjectForm from '../project/ProjectForm';
 import ProjectImportModal from '../project/ProjectImportModal';
 import ProjectList from '../project/ProjectList';
 import ProjectPanel from '../project/ProjectPanel';
+import LanguageToggleButton from '../settings/LanguageToggleButton';
 import SettingsButton from '../settings/SettingsButton';
 import PrivacyModal from '../common/PrivacyModal';
 import DeleteAccountModal from '../profile/DeleteAccountModal';
@@ -1130,6 +1131,7 @@ const ProjectApp: React.FC<ProjectManagerProps> = ({
 					{!isGuestUser(user) && (
 						<BackupStatusIndicator className='header-backup-indicator' />
 					)}
+					<LanguageToggleButton className='header-language-button' />
 					<SettingsButton className='header-settings-button' />
 					<UserDropdown
 						username={user?.username || ''}
